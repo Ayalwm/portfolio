@@ -26,7 +26,7 @@ export default function Projects() {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
           <div className="space-y-8">
             <div className="flex items-center space-x-4">
-              <span className="text-blue-400 font-mono text-sm">0{currentIndex + 1}/0{projects.length}</span>
+              <span className="text-blue-400 font-mono text-sm">{String(currentIndex + 1).padStart(2, "0")}/{String(projects.length).padStart(2, "0")}</span>
               <div className="h-px bg-gray-700 flex-1"></div>
             </div>
             
@@ -36,9 +36,11 @@ export default function Projects() {
             </p>
             
             <div className="flex flex-wrap gap-3">
-              <span className="px-3 py-1 bg-gray-800 rounded-full text-sm text-blue-300">
-                {projects[currentIndex].language}
-              </span>
+              {projects[currentIndex].tags.map((tag) => (
+                <span key={tag} className="px-3 py-1 bg-gray-800 rounded-full text-sm text-blue-300">
+                  {tag}
+                </span>
+              ))}
             </div>
             
             <div className="flex space-x-4 pt-4">
@@ -46,6 +48,7 @@ export default function Projects() {
                 <Link 
                   href={projects[currentIndex].link} 
                   target="_blank"
+                  rel="noopener noreferrer"
                   className="px-6 py-3 bg-transparent border border-blue-400 text-blue-400 rounded hover:bg-blue-400 hover:text-white transition-colors"
                 >
                   View Project
@@ -56,13 +59,18 @@ export default function Projects() {
 
           <div className="relative group">
             <div className="relative aspect-video overflow-hidden rounded-lg shadow-2xl border border-gray-800">
-              {projects[currentIndex].image && (
+              {projects[currentIndex].image ? (
                 <Image
                   src={projects[currentIndex].image}
                   alt={`${projects[currentIndex].name} thumbnail`}
                   fill
                   className="object-cover group-hover:scale-105 transition-transform duration-500"
                 />
+              ) : (
+                <div className="absolute inset-0 flex flex-col items-center justify-center gap-4 bg-gradient-to-br from-blue-950 via-gray-900 to-purple-950 p-8 text-center">
+                  <span className="text-3xl font-light text-white">{projects[currentIndex].name}</span>
+                  <span className="font-mono text-sm text-blue-300">{projects[currentIndex].tags.join(" · ")}</span>
+                </div>
               )}
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-300 flex items-end p-6">
                 <span className="text-white text-lg font-medium">{projects[currentIndex].name}</span>

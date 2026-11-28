@@ -1,87 +1,98 @@
-// components/projects.js
+// Projects shown in the "Selected Work" carousel, most important first.
+// `image` is optional: projects without one get a generated title card.
 export const projects = [
-    {
-    name: "Customer Support Ticket System",
-    description: `A full-stack Django web app that enables customers to submit support tickets 
-      and chat with staff in real-time. Used Django Channels for real-time updates.`,
-    link: "https://github.com/Ayalwm/customer_support",
-    language: "django",
-    image:"/image/ticket.png"
+  {
+    name: "Tibeb (Tailors on Google Play)",
+    description: `A bilingual (Amharic/English) shop-management app for tailoring businesses:
+      orders, measurements, payments and staff roles. Offline-first, with idempotent sync so
+      orders and payments are never duplicated or lost. I build the Flutter app, the NestJS
+      API and the PostgreSQL data model at Finot Technologies.`,
+    link: "",
+    tags: ["Flutter", "NestJS", "PostgreSQL", "Docker"],
+    image: "/image/tibeb.png",
   },
-   {
-    name: "order manager ",
-    description: `done for our university staff lounge to 
-    manage their order, they can manage their item and price changes, 
-    can see a report of the order done with specifying the date and more. this is the 
-    first project i have done with a team that is making a real impact at the moment `,
-    link: "https://github.com/Ayalwm/poormasy/",
-    language: "react & nodejs",
-    image:"/image/oms.jpg"
-   },
+  {
+    name: "Cafeteria Order Management System",
+    description: `Built with two classmates to replace paper orders and manual totals at our
+      university staff cafeteria. The cashier enters orders and prints slips; managers handle
+      menu, pricing and reports. It ran for two years, then the library cafeteria bought it,
+      and it is still in use.`,
+    link: "",
+    tags: ["MongoDB", "Express", "React", "Node.js"],
+    image: "/image/oms.jpg",
+  },
+  {
+    name: "Payment Verification API",
+    description: `Verifies CBE, Bank of Abyssinia and Telebirr payments from a transaction ID
+      or a receipt screenshot, and returns sender, receiver, amount and date. Uses OCR,
+      QR scanning, PDF parsing and a headless browser. Also built as a Laravel version.`,
+    link: "https://github.com/Ayalwm/payment_verification",
+    tags: ["FastAPI", "Python", "OCR", "Playwright", "Laravel"],
+  },
   {
     name: "Error Reporting to Mattermost",
-    description: `Integration into the whole project base to send frontend or backend error logs 
-      directly to a Mattermost channel. This improved issue tracking and response time without needing 
-      a manual interaction. Integrated using Mattermost incoming webhooks.`,
+    description: `At Simtrak, I connected the shared React/Next.js and FastAPI codebases so
+      errors and stack traces post straight to the team's Mattermost channel through an
+      incoming webhook. Issues got traced faster, with no manual reporting.`,
     link: "",
-    language: "FastAPI and nextjs",
-    image:"/image/mattermost.png"
+    tags: ["Next.js", "FastAPI", "Webhooks"],
+    image: "/image/mattermost.png",
   },
-   {
-    name: "Stowise company portfolio",
-    description: `Collaborated on redesigning key UI components to improve usability. 
-     Developed and integrated a custom API to dynamically 
-     increase user file upload limits, improving functionality for large-file submissions. 
-     Implemented secure validation and seamless frontend integration.`,
+  {
+    name: "Storewise",
+    description: `Worked on the Storewise web app with Simtrak's remote team: redesigned key
+      UI components and built an API to raise file upload limits per user, with validation
+      on both the frontend and backend.`,
     link: "https://storewise.in/",
-    language: "FastAPI and nextjs",
-    image:"/image/storewise.png"
+    tags: ["Next.js", "FastAPI"],
+    image: "/image/storewise.png",
+  },
+  {
+    name: "Guesthouse Management API",
+    description: `REST API for a small guesthouse: rooms, guests and bookings, with JWT login,
+      role-based access, bookings by date and status updates.`,
+    link: "https://github.com/Ayalwm/guesthouse_backend",
+    tags: ["NestJS", "TypeORM", "PostgreSQL", "JWT"],
+  },
+  {
+    name: "Customer Support Ticket System",
+    description: `Customers open support tickets and chat with staff in real time. Includes
+      ticket status updates, reviews and scheduled email reminders.`,
+    link: "https://github.com/Ayalwm/customer_support",
+    tags: ["Django", "Channels", "Redis", "Celery"],
+    image: "/image/ticket.png",
   },
   {
     name: "Task Manager",
-    description: `A task manager that lets users create, 
-                    clone, delete, and edit tasks. Built in just 2 days for joining
-                    a company for internship, it offers a simple UI and session-based 
-                    storage to retain tasks after page refresh.`,
+    description: `A task board where users create, clone, edit and delete tasks, with
+      session storage so tasks survive a refresh. Built in two days as an internship
+      assessment.`,
     link: "https://task-manager-lac-kappa.vercel.app/boards",
-    language: "react",
-    image:"/image/task.png"
-   },
+    tags: ["React"],
+    image: "/image/task.png",
+  },
   {
-    name: "Poem Generator",
-    description: `A creative tool that generates unique, 
-                  short verses with a click. Perfect for any mood, 
-                  it crafts charming poems for motivation, romance, or whimsy.`,
+    name: "Rick and Morty Explorer",
+    description: `My first Vue.js project: browse characters, episodes and locations from the
+      Rick and Morty GraphQL API, with a detail page for each.`,
+    link: "https://ricky-and-morty-ashy.vercel.app/",
+    tags: ["Vue", "GraphQL", "Tailwind CSS"],
+    image: "/image/ricky.png",
+  },
+  {
+    name: "AI Poem Generator",
+    description: `Type a topic and get a short poem written by the SheCodes AI API, typed out
+      line by line.`,
     link: "https://poem-generator-two.vercel.app/",
-    language:"js",
-    image:"/image/poem.png"
-   },
+    tags: ["JavaScript", "AI API"],
+    image: "/image/poem.png",
+  },
   {
-      name: "TV Show",
-      description: `After working with HTML, CSS, and JavaScript, this 
-          was my first project with Vue.js, marking a key step in my journey
-          to build dynamic, interactive web apps with modern tools.`,
-      link: "https://ricky-and-morty-ashy.vercel.app/#/",
-      language: "vue",
-      image:"/image/ricky.png"
-    },
-    {
-      name: "Portfolio",
-      description: `Built with HTML, CSS, and vanilla JavaScript, 
-          this is my first portfolio. Over time, I've made small 
-          updates to reflect my growing skills and showcase my projects.`,
-      link: "https://portfolio-gamma-nine-73.vercel.app/",
-      language: "js",
-      image:"/image/portfolio.png"
-    },
-     {
-    name: "Weather app",
-    description: `The Weather App lets users search cities 
-                and view real-time weather data, including temperature 
-                and conditions. It uses live API data for accurate forecasts 
-                with a simple, user-friendly interface.`,
+    name: "Weather App",
+    description: `Search any city and see its current temperature, conditions, humidity and
+      wind from a live weather API.`,
     link: "https://week7-ochre-tau.vercel.app/",
-    language: "js",
-    image:"/image/weather.png"
+    tags: ["JavaScript", "REST API"],
+    image: "/image/weather.png",
   },
 ];

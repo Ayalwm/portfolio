@@ -28,11 +28,11 @@ export default function Hero() {
         <div className="mb-8">
           <span className="text-blue-400 font-mono">Hello, I'm</span>
           <h1 className="text-5xl md:text-7xl font-light text-white mt-2 mb-4 leading-tight">
-            Ayalnesh
+            Ayalnesh Worku
           </h1>
           <div className="w-16 h-0.5 bg-gray-600 my-6"></div>
           <p className="text-xl md:text-2xl text-gray-400 max-w-md">
-            Software Engineer crafting solutions through code and creativity.
+            Software engineer and co-founder of Finot Technologies. I build web apps, APIs and Flutter apps that people use every day.
           </p>
         </div>
 
@@ -47,9 +47,7 @@ export default function Hero() {
             </svg>
           </Link>
           <Link 
-            href="https://www.linkedin.com/in/ayallinked/" 
-            target="_blank"
-            rel="noopener noreferrer"
+            href="#contact"
             className="group flex items-center text-lg text-white hover:text-blue-400 transition-colors"
           >
             Contact Me
@@ -58,12 +56,12 @@ export default function Hero() {
             </svg>
           </Link>
           <Link 
-            href="https://www.canva.com/design/DAGX9ynHlaI/2JfciXLDi1-t5weUQcXSdg/edit"
+            href="https://github.com/Ayalwm"
             target="_blank"
             rel="noopener noreferrer"
             className="group flex items-center text-lg text-white hover:text-blue-400 transition-colors"
           >
-            View Resume
+            GitHub
             <svg xmlns="http://www.w3.org/2000/svg" className="ml-2 h-5 w-5 group-hover:translate-x-1 transition-transform" fill="none" viewBox="0 0 24 24" stroke="currentColor">
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 12h6m-6 4h6m2 5H7a2 2 0 01-2-2V5a2 2 0 012-2h5.586a1 1 0 01.707.293l5.414 5.414a1 1 0 01.293.707V19a2 2 0 01-2 2z" />
             </svg>

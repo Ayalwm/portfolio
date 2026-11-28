@@ -66,8 +66,8 @@ export default function ContactPage() {
               </div>
               <div>
                 <h3 className="text-xl font-medium mb-1">Email</h3>
-                <Link href="mailto:ayalnesh@example.com" className="text-blue-400 hover:underline">
-                  ayalworku.17@gmail.com
+                <Link href="mailto:ayalneshworku03@gmail.com" className="text-blue-400 hover:underline">
+                  ayalneshworku03@gmail.com
                 </Link>
               </div>
             </div>
