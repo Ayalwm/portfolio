@@ -18,7 +18,7 @@ export default function Featured() {
             </h2>
           </div>
           <Link href="/work" className="group inline-flex items-center gap-2 text-sm font-medium">
-            <span className="link-draw pb-0.5">All work &amp; experiments</span>
+            <span className="link-draw pb-0.5">All work</span>
             <ArrowUpRight size={15} strokeWidth={1.5} className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
           </Link>
         </div>

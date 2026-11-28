@@ -3,6 +3,7 @@ import ContactCta from "@/components/ContactCta";
 import Curious from "@/components/Curious";
 import Experience from "@/components/Experience";
 import JsonLd from "@/components/JsonLd";
+import RelatedLinks from "@/components/RelatedLinks";
 import Skills from "@/components/Skills";
 import { pages } from "@/content/site";
 import { absoluteUrl, breadcrumbs, pageMetadata, personRef } from "@/lib/seo";
@@ -31,6 +32,13 @@ export default function AboutPage() {
       <Experience />
       <Skills />
       <Curious />
+      <RelatedLinks
+        items={[
+          { href: "/work/tailors", label: "Tailors", note: "The case study" },
+          { href: "/work", label: "Selected work", note: "Every project" },
+          { href: "/experiments", label: "Experiments", note: "Smaller builds & practice" },
+        ]}
+      />
       <ContactCta />
     </>
   );

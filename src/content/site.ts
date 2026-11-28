@@ -419,7 +419,7 @@ export const pages = {
     path: "/work",
     title: "Selected Work",
     description:
-      "Selected work by Ayalnesh Worku Belete: Tailors, Finot Verify, Finot Technologies, Storewise and the Cafeteria Order System, plus smaller experiments.",
+      "Selected work by Ayalnesh Worku Belete: Tailors, Finot Verify, Finot Technologies, Storewise and the Cafeteria Order System.",
   },
   tailors: {
     path: "/work/tailors",
@@ -432,6 +432,12 @@ export const pages = {
     title: "Finot Verify — In Development",
     description:
       "Finot Verify, a shop app in development at Finot Technologies that checks Ethiopian bank and wallet payments against the bank's own receipt before goods are handed over.",
+  },
+  experiments: {
+    path: "/experiments",
+    title: "Experiments",
+    description:
+      "Experiments by Ayalnesh Worku Belete: prototypes, learning projects and practice in FastAPI, NestJS, Django, React, Vue and Python, with code and live demos.",
   },
   about: {
     path: "/about",
@@ -449,6 +455,7 @@ export const pages = {
 export const mainNav = [
   { label: "Home", href: "/" },
   { label: "Work", href: "/work" },
+  { label: "Experiments", href: "/experiments" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];

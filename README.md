@@ -11,9 +11,10 @@ An editorial, multi-page site: warm ivory paper, Instrument Serif display type w
 | Route | What's there |
 | --- | --- |
 | `/` | Hero, short introduction, three featured projects, About preview, contact call to action |
-| `/work` | Directory of all projects, full stories for Finot Technologies, Storewise and the Cafeteria Order System, and experiments |
+| `/work` | Directory of all projects, plus full stories for Finot Technologies, Storewise and the Cafeteria Order System |
 | `/work/tailors` | Tailors case study: screens, workflow, architecture, sync and idempotency, auth, stack, pilot changes, lessons |
 | `/work/finot-verify` | Finot Verify, clearly marked as in development |
+| `/experiments` | Smaller builds: prototypes, learning projects and practice, with code and demos |
 | `/about` | Story, education, experience, toolkit, curiosities |
 | `/contact` | Email, LinkedIn, GitHub, CV download |
 

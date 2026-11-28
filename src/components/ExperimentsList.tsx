@@ -3,7 +3,6 @@ import Image from "next/image";
 import { useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { experiments, type Experiment } from "@/content/site";
-import SectionLabel from "./SectionLabel";
 
 const kindStyle: Record<Experiment["kind"], string> = {
   Prototype: "border-accent/50 text-accent",
@@ -19,7 +18,8 @@ function Kind({ kind }: { kind: Experiment["kind"] }) {
   );
 }
 
-export default function Experiments() {
+/** The experiments index with a pointer-following image preview. */
+export default function ExperimentsList() {
   const preview = useRef<HTMLDivElement>(null);
   const [hovered, setHovered] = useState<number | null>(null);
 
@@ -34,22 +34,7 @@ export default function Experiments() {
   const current = hovered !== null ? experiments[hovered] : null;
 
   return (
-    <section id="experiments" aria-labelledby="experiments-title" className="border-t border-line bg-paper/60">
-      <div className="mx-auto max-w-frame px-5 py-24 md:px-10 md:py-36">
-        <div className="reveal mb-12 grid grid-cols-1 gap-6 md:mb-20 md:grid-cols-12">
-          <div className="md:col-span-7">
-            <SectionLabel index="03">Experiments</SectionLabel>
-            <h2 id="experiments-title" className="mt-6 font-serif text-[clamp(2.75rem,7vw,6rem)] leading-[0.92] tracking-[-0.02em]">
-              Smaller builds, <em>side quests</em> &amp; practice.
-            </h2>
-          </div>
-          <p className="max-w-sm self-end text-[15px] leading-relaxed text-muted md:col-span-4 md:col-start-9">
-            Not products: this is where I try a stack, test an idea or practise until something sticks. Each one
-            links to its code or a live demo.
-          </p>
-        </div>
-
-        <div className="relative" onPointerMove={onMove} onPointerLeave={() => setHovered(null)}>
+    <div className="relative" onPointerMove={onMove} onPointerLeave={() => setHovered(null)}>
           <div
             ref={preview}
             aria-hidden
@@ -106,8 +91,6 @@ export default function Experiments() {
               </li>
             ))}
           </ul>
-        </div>
-      </div>
-    </section>
+    </div>
   );
 }

@@ -12,6 +12,12 @@
 - LinkedIn: https://www.linkedin.com/in/ayallinked/
 - GitHub: https://github.com/Ayalwm
 - Portfolio: https://portfolio-ayal.vercel.app/
+- Selected work: https://portfolio-ayal.vercel.app/work
+- Tailors case study: https://portfolio-ayal.vercel.app/work/tailors
+- Finot Verify (in development): https://portfolio-ayal.vercel.app/work/finot-verify
+- Experiments: https://portfolio-ayal.vercel.app/experiments
+- About: https://portfolio-ayal.vercel.app/about
+- Contact: https://portfolio-ayal.vercel.app/contact
 - CV (PDF): https://portfolio-ayal.vercel.app/Ayalnesh-Worku-Belete-CV.pdf
 
 ## Selected work

@@ -1,12 +1,12 @@
 import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import ContactCta from "@/components/ContactCta";
-import Experiments from "@/components/Experiments";
 import JsonLd from "@/components/JsonLd";
 import PageIntro from "@/components/PageIntro";
 import ProjectCard from "@/components/ProjectCard";
 import SectionLabel from "@/components/SectionLabel";
 import { StoryEntry } from "@/components/StoryEntry";
-import { directory, pages, projects } from "@/content/site";
+import { directory, experiments, pages, projects } from "@/content/site";
 import { absoluteUrl, breadcrumbs, pageMetadata, personRef } from "@/lib/seo";
 
 export const metadata = pageMetadata("work");
@@ -63,9 +63,9 @@ export default function WorkPage() {
               </li>
             ))}
             <li>
-              <a href="#experiments" className="transition-colors hover:text-accent">
+              <Link href="/experiments" className="transition-colors hover:text-accent">
                 <span className="text-accent">+</span> Experiments
-              </a>
+              </Link>
             </li>
           </ol>
         </nav>
@@ -98,7 +98,26 @@ export default function WorkPage() {
         </div>
       </section>
 
-      <Experiments />
+      <section aria-labelledby="exp-teaser" className="border-t border-line">
+        <div className="mx-auto grid max-w-frame grid-cols-1 gap-8 px-5 py-20 md:grid-cols-12 md:gap-6 md:px-10 md:py-28">
+          <div className="reveal md:col-span-7">
+            <SectionLabel index="03">Experiments</SectionLabel>
+            <h2 id="exp-teaser" className="mt-6 font-serif text-[clamp(2.25rem,5vw,4.5rem)] leading-[0.95] tracking-[-0.02em]">
+              Smaller builds live on <em className="text-accent">their own page</em>.
+            </h2>
+          </div>
+          <div className="reveal self-end md:col-span-4 md:col-start-9" style={{ ["--delay" as string]: "120ms" }}>
+            <p className="text-[15px] leading-relaxed text-muted">
+              {experiments.length} prototypes, learning projects and practice, from a payment verification API to a
+              problem-solving log, each with code or a live demo.
+            </p>
+            <Link href="/experiments" className="group mt-5 inline-flex items-center gap-2 text-sm font-medium">
+              <span className="link-draw pb-0.5">Browse experiments</span>
+              <ArrowUpRight size={15} strokeWidth={1.5} className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
+            </Link>
+          </div>
+        </div>
+      </section>
       <ContactCta />
     </>
   );
