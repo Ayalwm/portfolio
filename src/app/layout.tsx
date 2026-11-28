@@ -32,8 +32,7 @@ export const metadata: Metadata = {
   },
   twitter: { card: "summary_large_image", title, description: site.description },
   robots: { index: true, follow: true },
-  // Set GOOGLE_SITE_VERIFICATION in Vercel to the code Search Console gives you (HTML tag method).
-  verification: process.env.GOOGLE_SITE_VERIFICATION ? { google: process.env.GOOGLE_SITE_VERIFICATION } : undefined,
+  verification: { google: site.googleSiteVerification },
 };
 
 export const viewport: Viewport = {

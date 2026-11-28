@@ -36,4 +36,4 @@ Open http://localhost:3000. Production build: `npm run build && npm start`.
 
 ## Google Search Console
 
-Add the site as a URL-prefix property, choose the **HTML tag** method, and set the code as the `GOOGLE_SITE_VERIFICATION` environment variable in Vercel, then redeploy. Submit `https://portfolio-ayal.vercel.app/sitemap.xml` under Sitemaps.
+The site is verified with the HTML tag method; the code is `googleSiteVerification` in `src/content/site.ts`. Keep it there, or Search Console will lose ownership. The sitemap is `https://portfolio-ayal.vercel.app/sitemap.xml`.

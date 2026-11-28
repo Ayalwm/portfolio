@@ -9,6 +9,8 @@ export const site = {
   location: "Bahir Dar, Ethiopia",
   timeZone: "Africa/Addis_Ababa",
   availability: "Open to interesting work",
+  // Google Search Console ownership (HTML tag method). Public by design.
+  googleSiteVerification: "y-q6S4BwFG8SvYzjHgMuPrt5uolKoTWFvB5oVnYvysk",
   email: "ayalworku.17@gmail.com",
   links: {
     linkedin: "https://www.linkedin.com/in/ayallinked/",
