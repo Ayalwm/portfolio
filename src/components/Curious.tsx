@@ -8,7 +8,7 @@ export default function Curious() {
         <div className="reveal grid grid-cols-1 gap-6 md:grid-cols-12">
           <div className="md:col-span-5">
             <p className="flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-ivory/50">
-              <span className="text-accent">(06)</span>
+              <span className="text-accent">(04)</span>
               <span className="h-px w-8 bg-ivory/20" aria-hidden />
               <span>Beyond work</span>
             </p>

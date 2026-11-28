@@ -1,4 +1,5 @@
-import { ArrowDown, ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
 import { site } from "@/content/site";
 import LocalTime from "./LocalTime";
 
@@ -10,9 +11,9 @@ const lines = [
 
 function WorkBadge() {
   return (
-    <a
-      href="#work"
-      aria-label="Scroll to selected work"
+    <Link
+      href="/work"
+      aria-label="See selected work"
       className="group relative grid h-28 w-28 shrink-0 place-items-center rounded-full md:h-36 md:w-36"
     >
       <svg viewBox="0 0 100 100" className="spin-slow absolute inset-0 h-full w-full" aria-hidden>
@@ -24,15 +25,15 @@ function WorkBadge() {
         </text>
       </svg>
       <span className="grid h-12 w-12 place-items-center rounded-full bg-ink text-ivory transition-transform duration-500 ease-out group-hover:scale-110 md:h-14 md:w-14">
-        <ArrowDown size={18} strokeWidth={1.5} className="transition-transform duration-500 group-hover:translate-y-0.5" />
+        <ArrowUpRight size={18} strokeWidth={1.5} className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
       </span>
-    </a>
+    </Link>
   );
 }
 
 export default function Hero() {
   return (
-    <section id="top" aria-labelledby="hero-title" className="relative overflow-hidden">
+    <section aria-labelledby="hero-title" className="relative overflow-hidden">
       {/* Column guides: the grid the whole site is set on */}
       <div aria-hidden className="pointer-events-none absolute inset-0 mx-auto hidden max-w-frame grid-cols-12 px-10 md:grid">
         {Array.from({ length: 12 }).map((_, i) => (
@@ -83,12 +84,12 @@ export default function Hero() {
               design and build software, explore new possibilities, and turn practical problems into products.
             </p>
             <div className="mt-7 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm">
-              <a href="#work" className="link-draw inline-flex items-center gap-2 pb-0.5 font-medium">
-                See selected work <ArrowDown size={15} strokeWidth={1.5} />
-              </a>
-              <a href="#contact" className="link-draw inline-flex items-center gap-2 pb-0.5 text-muted hover:text-ink">
+              <Link href="/work" className="link-draw inline-flex items-center gap-2 pb-0.5 font-medium">
+                See selected work <ArrowUpRight size={15} strokeWidth={1.5} />
+              </Link>
+              <Link href="/contact" className="link-draw inline-flex items-center gap-2 pb-0.5 text-muted hover:text-ink">
                 Get in touch <ArrowUpRight size={15} strokeWidth={1.5} />
-              </a>
+              </Link>
               <a href={site.cv} download className="link-draw inline-flex items-center gap-2 pb-0.5 text-muted hover:text-ink">
                 CV <span className="font-mono text-[10px]">PDF</span>
               </a>

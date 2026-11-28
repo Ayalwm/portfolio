@@ -38,7 +38,7 @@ export default function Experiments() {
       <div className="mx-auto max-w-frame px-5 py-24 md:px-10 md:py-36">
         <div className="reveal mb-12 grid grid-cols-1 gap-6 md:mb-20 md:grid-cols-12">
           <div className="md:col-span-7">
-            <SectionLabel index="02">Experiments</SectionLabel>
+            <SectionLabel index="03">Experiments</SectionLabel>
             <h2 id="experiments-title" className="mt-6 font-serif text-[clamp(2.75rem,7vw,6rem)] leading-[0.92] tracking-[-0.02em]">
               Smaller builds, <em>side quests</em> &amp; practice.
             </h2>

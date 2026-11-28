@@ -24,13 +24,6 @@ export const site = {
   },
 };
 
-export const nav = [
-  { label: "Work", href: "#work" },
-  { label: "About", href: "#about" },
-  { label: "Experiments", href: "#experiments" },
-  { label: "Contact", href: "#contact" },
-];
-
 /* ------------------------------------------------------------------ */
 /* Tailors: the lead case study                                        */
 /* ------------------------------------------------------------------ */
@@ -411,3 +404,212 @@ export const curiosities = [
   { topic: "Technology", line: "Where new tools actually change the work, and where they don't." },
   { topic: "New ideas", line: "Small experiments that start as a question." },
 ];
+
+/* ------------------------------------------------------------------ */
+/* Multi-page structure                                                */
+/* ------------------------------------------------------------------ */
+
+export const pages = {
+  home: {
+    path: "/",
+    title: site.title,
+    description: site.description,
+  },
+  work: {
+    path: "/work",
+    title: "Selected Work",
+    description:
+      "Selected work by Ayalnesh Worku Belete: Tailors, Finot Verify, Finot Technologies, Storewise and the Cafeteria Order System, plus smaller experiments.",
+  },
+  tailors: {
+    path: "/work/tailors",
+    title: "Tailors — Case Study",
+    description:
+      "Case study: Tailors, a bilingual, offline-first shop app for tailoring businesses in Ethiopia, built with Flutter, NestJS and PostgreSQL by Ayalnesh Worku Belete.",
+  },
+  verify: {
+    path: "/work/finot-verify",
+    title: "Finot Verify — In Development",
+    description:
+      "Finot Verify, a shop app in development at Finot Technologies that checks Ethiopian bank and wallet payments against the bank's own receipt before goods are handed over.",
+  },
+  about: {
+    path: "/about",
+    title: "About",
+    description:
+      "About Ayalnesh Worku Belete: software engineer in Bahir Dar, Ethiopia, B.Sc. Software Engineering from Bahir Dar University, and co-founder of Finot Technologies.",
+  },
+  contact: {
+    path: "/contact",
+    title: "Contact",
+    description: "Contact Ayalnesh Worku Belete by email, LinkedIn or GitHub, or download the CV.",
+  },
+};
+
+export const mainNav = [
+  { label: "Home", href: "/" },
+  { label: "Work", href: "/work" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
+
+export type DirectoryEntry = {
+  id: string;
+  name: string;
+  category: string;
+  description: string;
+  tech: string[];
+  status: string;
+  tone: "live" | "progress" | "past";
+  year: string;
+  href: string;
+  cta: string;
+  visual: "tailors" | "verify" | "finot" | "storewise" | "cafeteria";
+};
+
+// The /work directory and the homepage featured list read from here.
+export const directory: DirectoryEntry[] = [
+  {
+    id: "tailors",
+    name: "Tailors",
+    category: "Mobile product",
+    description: "A bilingual, offline-first shop app for tailoring businesses: orders, measurements, payments and staff.",
+    tech: ["Flutter", "NestJS", "PostgreSQL"],
+    status: "Released on Google Play",
+    tone: "live",
+    year: "2026",
+    href: "/work/tailors",
+    cta: "Read the case study",
+    visual: "tailors",
+  },
+  {
+    id: "finot-verify",
+    name: "Finot Verify",
+    category: "Product in development",
+    description: "Checks an Ethiopian bank or wallet payment against the bank's own receipt before goods are handed over.",
+    tech: ["Flutter", "FastAPI"],
+    status: "In development",
+    tone: "progress",
+    year: "2026",
+    href: "/work/finot-verify",
+    cta: "See the project",
+    visual: "verify",
+  },
+  {
+    id: "finot",
+    name: "Finot Technologies",
+    category: "Company",
+    description: "The software company I co-founded with two fellow engineers: websites, mobile apps and business software.",
+    tech: ["Flutter", "NestJS", "PostgreSQL", "Docker"],
+    status: "Since August 2026",
+    tone: "live",
+    year: "2026—",
+    href: "/work#finot",
+    cta: "Read the story",
+    visual: "finot",
+  },
+  {
+    id: "storewise",
+    name: "Storewise",
+    category: "Internship · web platform",
+    description: "A year with Simtrak Solutions' remote team, including error reporting into Mattermost.",
+    tech: ["React", "Next.js", "FastAPI"],
+    status: "Internship completed",
+    tone: "past",
+    year: "2024—2025",
+    href: "/work#storewise",
+    cta: "Read what I built",
+    visual: "storewise",
+  },
+  {
+    id: "cafeteria",
+    name: "Cafeteria Order System",
+    category: "University project",
+    description: "Replaced paper orders at the BDU staff cafeteria; later bought by the library cafeteria.",
+    tech: ["MongoDB", "Express", "React", "Node.js"],
+    status: "Still in use",
+    tone: "live",
+    year: "2024—2025",
+    href: "/work#cafeteria",
+    cta: "Read the story",
+    visual: "cafeteria",
+  },
+];
+
+export const featuredIds = ["tailors", "finot-verify", "finot"];
+
+/* Extra depth for the Tailors case study page */
+export const tailorsDeep = {
+  architecture: {
+    intro:
+      "One Flutter app for every role, talking to one API. Each shop is its own organization, and the API scopes every request to it.",
+    layers: [
+      { name: "Flutter app", note: "Android · owner, sales and tailor views · local queue for offline work" },
+      { name: "NestJS API", note: "Runs in Docker · JWT auth · role guards · rate limiting · scoped to one shop" },
+      { name: "PostgreSQL", note: "Shops, users, customers, orders, payments, stock and expenses" },
+      { name: "Photo storage", note: "Uploads go to disk or S3-compatible storage; never into the database" },
+    ],
+  },
+  auth: [
+    "Each person signs in with a phone number and their own PIN. The API issues a JWT, and role guards decide what each role can see and do.",
+    "PINs are stored in Android Keystore-backed storage on the phone and bcrypt-hashed on the server, with lockout and request throttling.",
+    "New shops verify an email address with a one-time code, and the same code resets a forgotten PIN.",
+  ],
+  lessons: [
+    {
+      title: "Shrink the first version to one loop",
+      text: "The pilot plan kept a single test: a shop takes an order from the counter to pickup without our help. Replacing mock data with real APIs one workflow at a time kept us shipping instead of rebuilding.",
+    },
+    {
+      title: "Offline is the normal case",
+      text: "The biggest round of fixes before release was in offline sync: temporary IDs, retries, and unsent work after sign-out. It landed before the first Play Store update.",
+    },
+    {
+      title: "Fewer roles, simpler screens",
+      text: "During the pilot we added a tailor role and removed the separate manager role, then simplified the screens before release. Three clear roles beat four overlapping ones.",
+    },
+  ],
+};
+
+/* Finot Verify page */
+export const verify = {
+  name: "Finot Verify",
+  kicker: "Product in development · Finot Technologies",
+  headline: "Check the payment before the goods leave the shop.",
+  summary:
+    "A shop app that checks an Ethiopian bank or wallet payment against the bank's own receipt page before goods are handed over.",
+  status: "In development. Not launched yet: what's described here is what is being built.",
+  meta: [
+    { label: "Role", value: "Co-founder · product & engineering" },
+    { label: "Being built with", value: "Flutter app, FastAPI service" },
+    { label: "Platforms", value: "Android and iOS (in development)" },
+    { label: "Status", value: "In development" },
+  ],
+  story: [
+    {
+      label: "The problem",
+      text: "Shops hand goods over once a payment looks done: a screenshot, a message, a reference number. Finot Verify is about checking that the payment actually happened first.",
+    },
+    {
+      label: "The approach",
+      text: "The app reads the public receipt the customer has already shared, directly from the bank's or wallet's own receipt page. It is not a bank product, and receipts are not passed to any other verifier.",
+    },
+    {
+      label: "Designed for how people pay",
+      text: "Payment methods are ordered by how people actually pay in Ethiopia, starting with Telebirr and CBE.",
+    },
+    {
+      label: "Where it comes from",
+      text: "It builds on the payment verification work I did in 2025 for CBE, BOA and Telebirr receipts, first as an API and then inside a shop's workflow.",
+    },
+  ],
+  current: {
+    intro: "Recent work on the current build:",
+    items: [
+      "A clearer verify flow and a plainer sign-in",
+      "First-time setup for a new shop",
+      "Payment history grouped by day, with search and filters",
+      "Larger, more readable text layouts",
+    ],
+  },
+};

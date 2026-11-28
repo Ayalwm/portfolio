@@ -6,7 +6,7 @@ export default function Skills() {
     <section aria-labelledby="skills-title" className="mx-auto max-w-frame px-5 pb-24 md:px-10 md:pb-36">
       <div className="reveal grid grid-cols-1 gap-6 md:grid-cols-12">
         <div className="md:col-span-6">
-          <SectionLabel index="05">Toolkit</SectionLabel>
+          <SectionLabel index="03">Toolkit</SectionLabel>
           <h2 id="skills-title" className="mt-6 font-serif text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.95] tracking-[-0.02em]">
             What I build <em>with</em>.
           </h2>

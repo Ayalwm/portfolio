@@ -1,9 +1,17 @@
 import type { MetadataRoute } from "next";
-import { site } from "@/content/site";
+import { pages, site } from "@/content/site";
+
+const priority: Record<string, number> = { "/": 1, "/work": 0.9, "/work/tailors": 0.8, "/work/finot-verify": 0.7, "/about": 0.8, "/contact": 0.6 };
 
 export default function sitemap(): MetadataRoute.Sitemap {
+  const now = new Date();
   return [
-    { url: `${site.url}/`, lastModified: new Date(), changeFrequency: "monthly", priority: 1 },
-    { url: `${site.url}${site.cv}`, lastModified: new Date(), changeFrequency: "yearly", priority: 0.5 },
+    ...Object.values(pages).map((p) => ({
+      url: `${site.url}${p.path === "/" ? "/" : p.path}`,
+      lastModified: now,
+      changeFrequency: "monthly" as const,
+      priority: priority[p.path] ?? 0.5,
+    })),
+    { url: `${site.url}${site.cv}`, lastModified: now, changeFrequency: "yearly" as const, priority: 0.4 },
   ];
 }

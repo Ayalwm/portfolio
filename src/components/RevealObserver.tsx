@@ -1,5 +1,6 @@
 "use client";
 import { useEffect } from "react";
+import { usePathname } from "next/navigation";
 
 /**
  * Adds `is-visible` to every `.reveal` element as it scrolls into view.
@@ -7,6 +8,7 @@ import { useEffect } from "react";
  * content can never get stuck hidden if observer callbacks are delayed.
  */
 export default function RevealObserver() {
+  const pathname = usePathname();
   useEffect(() => {
     const pending = new Set(document.querySelectorAll<HTMLElement>(".reveal"));
     const show = (el: Element) => {
@@ -47,6 +49,6 @@ export default function RevealObserver() {
       window.removeEventListener("scroll", check);
       window.removeEventListener("resize", check);
     };
-  }, []);
+  }, [pathname]);
   return null;
 }

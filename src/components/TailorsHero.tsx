@@ -1,4 +1,5 @@
-import { ArrowUpRight } from "lucide-react";
+import Link from "next/link";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import { tailors } from "@/content/site";
 import Phone from "./Phone";
 
@@ -6,19 +7,18 @@ const cream = "text-[#efe6d2]";
 const soft = "text-[#efe6d2]/65";
 const rule = "border-[#efe6d2]/15";
 
-function Label({ children }: { children: React.ReactNode }) {
-  return <p className={`font-mono text-[10px] uppercase tracking-[0.2em] ${soft}`}>{children}</p>;
-}
-
-export default function TailorsCase() {
+export default function TailorsHero() {
   return (
-    <article id="tailors" aria-labelledby="tailors-title" className={`relative overflow-hidden bg-forest ${cream}`}>
+    <section aria-labelledby="tailors-title" className={`relative overflow-hidden bg-forest ${cream}`}>
       {/* Ghosted Amharic word for "measurement" as a quiet watermark */}
       <p aria-hidden className="pointer-events-none absolute -right-6 top-24 select-none font-serif text-[clamp(8rem,26vw,24rem)] italic leading-none text-[#efe6d2]/[0.04]">
         ልኬት
       </p>
 
-      <div className="relative mx-auto max-w-frame px-5 pb-20 pt-16 md:px-10 md:pb-32 md:pt-24">
+      <div className="relative mx-auto max-w-frame px-5 pb-20 pt-28 md:px-10 md:pb-32 md:pt-36">
+        <Link href="/work" className={`fade-in mb-10 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] ${soft} hover:text-[#efe6d2]`}>
+          <ArrowLeft size={14} strokeWidth={1.5} /> All work
+        </Link>
         {/* Header */}
         <div className="reveal grid grid-cols-1 gap-10 md:grid-cols-12 md:gap-6">
           <div className="md:col-span-7">
@@ -26,9 +26,9 @@ export default function TailorsCase() {
               <span className="text-[#e0a54a]">01</span>
               <span>{tailors.kicker}</span>
             </div>
-            <h3 id="tailors-title" className="mt-6 font-serif text-[clamp(4rem,12vw,10.5rem)] leading-[0.82] tracking-[-0.03em]">
+            <h1 id="tailors-title" className="mt-6 font-serif text-[clamp(4rem,12vw,10.5rem)] leading-[0.82] tracking-[-0.03em]">
               {tailors.name}
-            </h3>
+            </h1>
             <p className="mt-6 max-w-xl font-serif text-[clamp(1.6rem,3vw,2.5rem)] italic leading-[1.1]">{tailors.headline}</p>
             <p className={`mt-8 max-w-lg text-lg leading-snug ${soft}`}>{tailors.summary}</p>
           </div>
@@ -80,11 +80,12 @@ export default function TailorsCase() {
           <p className={`mt-3 px-5 font-mono text-[10px] uppercase tracking-[0.18em] md:px-10 lg:hidden ${soft}`}>Swipe for more screens →</p>
         </div>
 
-        {/* Story */}
+        {/* Overview */}
+        <h2 className="sr-only">Overview</h2>
         <div className="mt-20 grid grid-cols-1 gap-10 sm:grid-cols-2 md:mt-32 lg:grid-cols-3 lg:gap-8">
           {tailors.story.map((s, i) => (
             <section key={s.label} className={`reveal border-t ${rule} pt-5`} style={{ ["--delay" as string]: `${i * 90}ms` }}>
-              <Label>{s.label}</Label>
+              <h3 className={`font-mono text-[10px] uppercase tracking-[0.2em] ${soft}`}>{s.label}</h3>
               <p className="mt-4 text-[17px] leading-relaxed">{s.text}</p>
             </section>
           ))}
@@ -92,59 +93,21 @@ export default function TailorsCase() {
 
         {/* Workflow */}
         <section className="reveal mt-20 md:mt-28" aria-labelledby="tailors-flow">
-          <h4 id="tailors-flow" className="font-serif text-[clamp(2rem,4vw,3.25rem)] leading-none">
+          <h2 id="tailors-flow" className="font-serif text-[clamp(2rem,4vw,3.25rem)] leading-none">
             From the counter to pickup<span className="text-[#e0a54a]">.</span>
-          </h4>
+          </h2>
           <ol className="mt-10 grid grid-cols-1 gap-px overflow-hidden border border-[#efe6d2]/15 bg-[#efe6d2]/15 sm:grid-cols-2 lg:grid-cols-5 [&>li:last-child]:sm:col-span-2 [&>li:last-child]:lg:col-span-1">
             {tailors.workflow.map((w, i) => (
               <li key={w.step} className="bg-forest p-5 transition-colors duration-500 hover:bg-[#1d4535] md:p-6">
                 <span className="font-mono text-[10px] text-[#e0a54a]">{String(i + 1).padStart(2, "0")}</span>
-                <p className="mt-3 font-serif text-3xl">{w.step}</p>
+                <h3 className="mt-3 font-serif text-3xl">{w.step}</h3>
                 <p className={`mt-3 text-sm leading-relaxed ${soft}`}>{w.text}</p>
               </li>
             ))}
           </ol>
         </section>
 
-        {/* Engineering decisions + pilot changes */}
-        <div className="mt-20 grid grid-cols-1 gap-14 md:mt-28 md:grid-cols-12 md:gap-6">
-          <section className="reveal md:col-span-7" aria-labelledby="tailors-decisions">
-            <Label>Engineering decisions</Label>
-            <h4 id="tailors-decisions" className="sr-only">
-              Engineering decisions
-            </h4>
-            <dl className="mt-4">
-              {tailors.decisions.map((d) => (
-                <div key={d.title} className={`grid grid-cols-1 gap-2 border-t ${rule} py-6 sm:grid-cols-[13rem_1fr] sm:gap-6`}>
-                  <dt className="font-serif text-2xl leading-tight">{d.title}</dt>
-                  <dd className={`text-[15px] leading-relaxed ${soft}`}>{d.text}</dd>
-                </div>
-              ))}
-            </dl>
-          </section>
-
-          <aside className="reveal md:col-span-4 md:col-start-9" aria-labelledby="tailors-pilot" style={{ ["--delay" as string]: "120ms" }}>
-            <Label>From the shop floor</Label>
-            <h4 id="tailors-pilot" className="mt-4 font-serif text-2xl leading-tight">
-              {tailors.fromTheShop.intro}
-            </h4>
-            <ul className="mt-6 space-y-4">
-              {tailors.fromTheShop.items.map((item) => (
-                <li key={item} className={`grid grid-cols-[1.25rem_1fr] border-t ${rule} pt-4 text-[15px] leading-relaxed`}>
-                  <span className="text-[#e0a54a]" aria-hidden>
-                    —
-                  </span>
-                  {item}
-                </li>
-              ))}
-            </ul>
-            <p className={`mt-10 border-t ${rule} pt-4 text-sm leading-relaxed ${soft}`}>
-              <span className="mr-2 inline-block h-1.5 w-1.5 translate-y-[-2px] rounded-full bg-[#7fc49b]" aria-hidden />
-              {tailors.status}
-            </p>
-          </aside>
-        </div>
       </div>
-    </article>
+    </section>
   );
 }

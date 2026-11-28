@@ -1,5 +1,36 @@
 import Image from "next/image";
-import type { StoryProject } from "@/content/site";
+import Phone from "./Phone";
+
+function TailorsVisual() {
+  return (
+    <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-forest sm:aspect-[16/10] lg:aspect-[4/5] xl:aspect-[5/4]">
+      <p className="absolute left-5 top-5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#efe6d2]/70 md:left-7 md:top-7">Tailors — Android</p>
+      <p aria-hidden className="absolute -bottom-[0.15em] right-4 select-none font-serif text-[clamp(5rem,14vw,12rem)] italic leading-none text-[#efe6d2]/[0.06]">
+        ልኬት
+      </p>
+      <div className="relative flex w-full items-center justify-center gap-[3%] px-[10%]">
+        <Phone
+          src="/work/tailors-measurements.webp"
+          alt="Tailors: entering measurements for a new order"
+          sizes="(min-width: 1024px) 12vw, 28vw"
+          className="w-[29%] translate-y-[8%] -rotate-[4deg] transition-transform duration-700 ease-out group-hover:-translate-x-[6%]"
+        />
+        <Phone
+          src="/work/tailors-home.webp"
+          alt="Tailors: the shop home screen"
+          sizes="(min-width: 1024px) 14vw, 32vw"
+          className="relative z-10 w-[33%] transition-transform duration-700 ease-out group-hover:-translate-y-[4%]"
+        />
+        <Phone
+          src="/work/tailors-order-amharic.webp"
+          alt="Tailors: an order shown in Amharic"
+          sizes="(min-width: 1024px) 12vw, 28vw"
+          className="w-[29%] translate-y-[8%] rotate-[4deg] transition-transform duration-700 ease-out group-hover:translate-x-[6%]"
+        />
+      </div>
+    </div>
+  );
+}
 
 function VerifyVisual() {
   return (
@@ -120,8 +151,12 @@ function CafeteriaVisual() {
   );
 }
 
-export default function WorkVisual({ project }: { project: StoryProject }) {
-  switch (project.visual) {
+export type VisualKind = "tailors" | "verify" | "finot" | "storewise" | "cafeteria";
+
+export default function WorkVisual({ visual }: { visual: VisualKind }) {
+  switch (visual) {
+    case "tailors":
+      return <TailorsVisual />;
     case "verify":
       return <VerifyVisual />;
     case "finot":

@@ -3,20 +3,21 @@ import SectionLabel from "./SectionLabel";
 
 export default function About() {
   return (
-    <section id="about" aria-labelledby="about-title" className="mx-auto max-w-frame px-5 py-24 md:px-10 md:py-36">
-      <SectionLabel index="03" className="reveal">
+    <section aria-labelledby="about-title" className="mx-auto max-w-frame px-5 pb-24 pt-32 md:px-10 md:pb-36 md:pt-44">
+      <SectionLabel index="01" className="fade-in">
         About
       </SectionLabel>
 
-      <h2
+      <h1
         id="about-title"
-        className="reveal mt-8 max-w-[20ch] font-serif text-[clamp(2.4rem,5.6vw,5.25rem)] leading-[1] tracking-[-0.015em] md:mt-10"
+        className="fade-in mt-8 max-w-[20ch] font-serif text-[clamp(2.6rem,6vw,5.75rem)] leading-[0.98] tracking-[-0.02em] md:mt-10"
+        style={{ ["--delay" as string]: "120ms" }}
       >
         Working software and software that fits the room are <em className="text-accent">not the same thing</em>.
-      </h2>
+      </h1>
 
       <div className="mt-14 grid grid-cols-1 gap-14 md:mt-20 md:grid-cols-12 md:gap-6">
-        <div className="reveal space-y-6 text-[17px] leading-relaxed md:col-span-6 md:text-lg">
+        <div className="fade-in space-y-6 text-[17px] leading-relaxed md:col-span-6 md:text-lg" style={{ ["--delay" as string]: "260ms" }}>
           <p className="text-xl leading-snug md:text-2xl">
             I&apos;m Ayalnesh Worku Belete, Ayal to most people: a software engineer in Bahir Dar, Ethiopia, and a
             co-founder of Finot Technologies.

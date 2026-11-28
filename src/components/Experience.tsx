@@ -6,7 +6,7 @@ export default function Experience() {
     <section aria-labelledby="experience-title" className="mx-auto max-w-frame px-5 pb-24 md:px-10 md:pb-36">
       <div className="reveal grid grid-cols-1 gap-6 md:grid-cols-12">
         <div className="md:col-span-4">
-          <SectionLabel index="04">Experience</SectionLabel>
+          <SectionLabel index="02">Experience</SectionLabel>
           <h2 id="experience-title" className="mt-6 font-serif text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.95] tracking-[-0.02em]">
             Where I&apos;ve <em>worked</em>.
           </h2>

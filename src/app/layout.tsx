@@ -2,6 +2,9 @@ import type { Metadata, Viewport } from "next";
 import localFont from "next/font/local";
 import { Instrument_Serif } from "next/font/google";
 import { site } from "@/content/site";
+import Footer from "@/components/Footer";
+import Nav from "@/components/Nav";
+import RevealObserver from "@/components/RevealObserver";
 import "./globals.css";
 
 const sans = localFont({ src: "./fonts/GeistVF.woff", variable: "--font-sans", weight: "100 900" });
@@ -20,7 +23,6 @@ export const metadata: Metadata = {
   applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
   creator: site.name,
-  alternates: { canonical: "/" },
   openGraph: {
     type: "profile",
     url: site.url,
@@ -81,15 +83,7 @@ const jsonLd = {
       inLanguage: "en",
       author: { "@id": personId },
       publisher: { "@id": personId },
-    },
-    {
-      "@type": "ProfilePage",
-      "@id": `${site.url}/#profile`,
-      url: `${site.url}/`,
-      name: site.title,
-      isPartOf: { "@id": `${site.url}/#website` },
-      mainEntity: { "@id": personId },
-    },
+    }
   ],
 };
 
@@ -102,7 +96,16 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       </head>
       <body className="grain font-sans antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
-        {children}
+        <a
+          href="#main"
+          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[70] focus:bg-ink focus:px-4 focus:py-2 focus:text-ivory"
+        >
+          Skip to content
+        </a>
+        <Nav />
+        <main id="main">{children}</main>
+        <Footer />
+        <RevealObserver />
       </body>
     </html>
   );

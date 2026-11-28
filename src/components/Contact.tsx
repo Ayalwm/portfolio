@@ -10,19 +10,19 @@ const elsewhere = [
 
 export default function Contact() {
   return (
-    <section id="contact" aria-labelledby="contact-title" className="mx-auto max-w-frame px-5 py-24 md:px-10 md:py-40">
-      <SectionLabel index="07" className="reveal">
+    <section aria-labelledby="contact-title" className="mx-auto max-w-frame px-5 pb-24 pt-32 md:px-10 md:pb-36 md:pt-44">
+      <SectionLabel index="01" className="fade-in">
         Contact
       </SectionLabel>
 
-      <h2
+      <h1
         id="contact-title"
-        className="reveal mt-8 font-serif text-[clamp(3rem,10vw,10rem)] uppercase leading-[0.86] tracking-[-0.02em]"
+        className="line-mask mt-8 font-serif text-[clamp(3rem,10vw,10rem)] uppercase leading-[0.86] tracking-[-0.02em]"
       >
-        Have something
+        <span>Have something
         <br />
-        <em className="normal-case">interesting</em> in mind<span className="text-accent">?</span>
-      </h2>
+        <em className="normal-case">interesting</em> in mind<span className="text-accent">?</span></span>
+      </h1>
 
       <div className="mt-14 grid grid-cols-1 gap-12 md:mt-20 md:grid-cols-12 md:gap-6">
         <p className="reveal max-w-sm text-lg leading-snug md:col-span-4">
