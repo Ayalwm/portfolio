@@ -5,14 +5,14 @@ export default {
   theme: {
     extend: {
       colors: {
-        ivory: "var(--ivory)",
-        paper: "var(--paper)",
-        ink: "var(--ink)",
-        muted: "var(--muted)",
-        line: "var(--line)",
-        accent: "var(--accent)",
-        forest: "var(--forest)",
-        navy: "var(--navy)",
+        ivory: "rgb(var(--ivory) / <alpha-value>)",
+        paper: "rgb(var(--paper) / <alpha-value>)",
+        ink: "rgb(var(--ink) / <alpha-value>)",
+        muted: "rgb(var(--muted) / <alpha-value>)",
+        line: "rgb(var(--line) / <alpha-value>)",
+        accent: "rgb(var(--accent) / <alpha-value>)",
+        forest: "rgb(var(--forest) / <alpha-value>)",
+        navy: "rgb(var(--navy) / <alpha-value>)",
       },
       fontFamily: {
         serif: ["var(--font-serif)", "Georgia", "serif"],

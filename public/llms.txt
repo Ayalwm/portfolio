@@ -1,0 +1,29 @@
+# Ayalnesh Worku Belete
+
+> Ayalnesh Worku Belete (Ayal) is a software engineer and product builder from Ethiopia, based in Bahir Dar, and a co-founder of Finot Technologies. Ayal builds full-stack web apps and Flutter mobile apps.
+
+## Profile
+
+- Role: Software engineer; co-founder & software developer at Finot Technologies (since August 2026)
+- Location: Bahir Dar, Ethiopia
+- Education: B.Sc. Software Engineering, Bahir Dar University (2021–2026), CGPA 3.92/4.00
+- Work stack: Flutter, NestJS, PostgreSQL, Docker; React, Next.js, FastAPI
+- Contact: ayalworku.17@gmail.com
+- LinkedIn: https://www.linkedin.com/in/ayallinked/
+- GitHub: https://github.com/Ayalwm
+- Portfolio: https://portfolio-ayal.vercel.app/
+- CV (PDF): https://portfolio-ayal.vercel.app/Ayalnesh-Worku-Belete-CV.pdf
+
+## Selected work
+
+- Tailors: a bilingual (Amharic/English), offline-first shop app for tailoring businesses, released on Google Play by Finot Technologies (Flutter, NestJS, PostgreSQL).
+- Finot Verify: a shop app for checking Ethiopian bank and wallet payments against the bank's own receipt. In development; not launched.
+- Finot Technologies: a software company co-founded with two fellow engineers, building websites, mobile apps and business software.
+- Storewise (Simtrak Solutions): remote software development internship, Oct 2024 – Nov 2025; built error reporting to Mattermost across React/Next.js and FastAPI.
+- Cafeteria Order System: a MERN order system for the Bahir Dar University staff cafeteria; later bought by the library cafeteria and still in use.
+
+## Experience
+
+- Finot Technologies, Co-founder & Software Developer, Aug 2026 – present
+- Bekur Technologies, Junior Full-Stack Developer, Jul – Oct 2025 (payment verification for CBE, BOA and Telebirr)
+- Simtrak Solutions, Software Development Intern (remote, part-time), Oct 2024 – Nov 2025

@@ -3,14 +3,14 @@
 @tailwind utilities;
 
 :root {
-  --ivory: #f3eee4;
-  --paper: #ebe4d6;
-  --ink: #171614;
-  --muted: #6b645a;
-  --line: #d6cdbd;
-  --accent: #c2410c;
-  --forest: #173a2b;
-  --navy: #0d2340;
+  --ivory: 243 238 228;
+  --paper: 235 228 214;
+  --ink: 23 22 20;
+  --muted: 107 100 90;
+  --line: 214 205 189;
+  --accent: 194 65 12;
+  --forest: 23 58 43;
+  --navy: 13 35 64;
 }
 
 html {
@@ -20,20 +20,20 @@ html {
 }
 
 body {
-  background: var(--ivory);
-  color: var(--ink);
+  background: rgb(var(--ivory));
+  color: rgb(var(--ink));
   font-feature-settings: "ss01", "cv11";
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
 }
 
 ::selection {
-  background: var(--ink);
-  color: var(--ivory);
+  background: rgb(var(--ink));
+  color: rgb(var(--ivory));
 }
 
 :focus-visible {
-  outline: 2px solid var(--accent);
+  outline: 2px solid rgb(var(--accent));
   outline-offset: 3px;
 }
 
@@ -48,14 +48,17 @@ body {
   background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 }
 
-/* Scroll reveal */
-.reveal {
+/* Scroll reveal (only when JS runs; see layout.tsx) */
+.no-scrollbar { scrollbar-width: none; }
+.no-scrollbar::-webkit-scrollbar { display: none; }
+
+.js .reveal {
   opacity: 0;
   transform: translateY(28px);
   transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
   transition-delay: var(--delay, 0ms);
 }
-.reveal.is-visible {
+.js .reveal.is-visible {
   opacity: 1;
   transform: none;
 }
@@ -118,18 +121,12 @@ body {
   100% { transform: scale(3); opacity: 0; }
 }
 
-.marquee {
-  animation: marquee 40s linear infinite;
-}
-@keyframes marquee {
-  to { transform: translateX(-50%); }
-}
 
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
-  .reveal { opacity: 1; transform: none; transition: none; }
+  .js .reveal { opacity: 1; transform: none; transition: none; }
   .line-mask > span { transform: none; animation: none; }
   .fade-in { opacity: 1; animation: none; }
-  .spin-slow, .marquee, .pulse-dot::after { animation: none; }
+  .spin-slow, .pulse-dot::after { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }
 }

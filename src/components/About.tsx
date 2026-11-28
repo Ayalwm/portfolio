@@ -1,4 +1,4 @@
-import { education, tools, training } from "@/content/site";
+import { education, training } from "@/content/site";
 import SectionLabel from "./SectionLabel";
 
 export default function About() {
@@ -10,27 +10,32 @@ export default function About() {
 
       <h2
         id="about-title"
-        className="reveal mt-8 max-w-[18ch] font-serif text-[clamp(2.25rem,5.4vw,5rem)] leading-[1.02] tracking-[-0.015em] md:mt-10"
+        className="reveal mt-8 max-w-[20ch] font-serif text-[clamp(2.4rem,5.6vw,5.25rem)] leading-[1] tracking-[-0.015em] md:mt-10"
       >
-        I&apos;m drawn to building things that <em className="text-accent">solve real problems</em>.
+        Working software and software that fits the room are <em className="text-accent">not the same thing</em>.
       </h2>
 
       <div className="mt-14 grid grid-cols-1 gap-14 md:mt-20 md:grid-cols-12 md:gap-6">
-        <div className="reveal space-y-5 text-lg leading-relaxed md:col-span-6 md:text-xl">
-          <p>
-            I&apos;m Ayalnesh Worku Belete, though most people call me Ayal. My journey started with software engineering, but my curiosity has grown beyond writing code into
-            understanding products, systems, people, and the decisions that make ideas work.
+        <div className="reveal space-y-6 text-[17px] leading-relaxed md:col-span-6 md:text-lg">
+          <p className="text-xl leading-snug md:text-2xl">
+            I&apos;m Ayalnesh Worku Belete, Ayal to most people: a software engineer in Bahir Dar, Ethiopia, and a
+            co-founder of Finot Technologies.
           </p>
           <p className="text-muted">
-            I learned that early. With two classmates I built an order system for our university staff cafeteria,
-            around how the place really ran: the cashier prints a slip, and the waiters follow the paper, not an app.
-            It taught me that working software and software that fits the room are not the same thing. Two years
-            later the library cafeteria bought it.
+            I learned the line above before I graduated. With two classmates I built an order system for our
+            university staff cafeteria, shaped around how the place really ran: the cashier prints a slip, and the
+            waiters follow the paper, not an app. It ran for two years, and then the library cafeteria bought it.
           </p>
           <p className="text-muted">
-            Since then I&apos;ve worked remotely with a team in India, built payment verification at a local startup,
-            and co-founded Finot Technologies with those same two classmates. These days I spend most of my time on
-            Flutter, NestJS and PostgreSQL, and on the product decisions around them.
+            Alongside my degree I worked remotely with Simtrak Solutions&apos; team in India on Storewise, then at
+            Bekur Technologies in Bahir Dar on payment verification and mobile screens. Both meant working inside
+            someone else&apos;s product, with someone else&apos;s codebase and users.
+          </p>
+          <p className="text-muted">
+            In August 2026 I co-founded Finot Technologies with the same two classmates. Now I build products end to
+            end, from the data model and API to the Flutter app, the store listing and the conversations with the
+            shop that uses it. My curiosity has grown past writing code, into products, systems, people and the
+            decisions that make an idea work.
           </p>
         </div>
 
@@ -59,18 +64,6 @@ export default function About() {
             </ul>
           </div>
         </aside>
-      </div>
-
-      {/* Tools I use most, as a slow ticker */}
-      <div className="reveal mt-20 overflow-hidden border-y border-line py-5 md:mt-28" aria-label="Tools I use most">
-        <ul className="marquee flex w-max gap-12 font-serif text-3xl italic text-muted md:text-5xl">
-          {[...tools, ...tools].map((tool, i) => (
-            <li key={`${tool}-${i}`} aria-hidden={i >= tools.length} className="flex items-center gap-12 whitespace-nowrap">
-              {tool}
-              <span className="text-base not-italic text-accent">✶</span>
-            </li>
-          ))}
-        </ul>
       </div>
     </section>
   );

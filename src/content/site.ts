@@ -5,19 +5,23 @@ export const site = {
   name: "Ayalnesh Worku Belete",
   shortName: "Ayal",
   url: "https://portfolio-ayal.vercel.app",
-  role: "Software engineer & product builder",
-  location: "Bahir Dar, Ethiopia",
+  title: "Ayalnesh Worku Belete | Software Engineer & Product Builder",
+  description:
+    "Ayalnesh Worku Belete is a software engineer and product builder from Ethiopia, developing practical software products and digital solutions.",
+  jobTitle: "Software Engineer",
+  city: "Bahir Dar",
+  country: "Ethiopia",
+  countryCode: "ET",
   timeZone: "Africa/Addis_Ababa",
   availability: "Open to interesting work",
   // Google Search Console ownership (HTML tag method). Public by design.
   googleSiteVerification: "y-q6S4BwFG8SvYzjHgMuPrt5uolKoTWFvB5oVnYvysk",
   email: "ayalworku.17@gmail.com",
+  cv: "/Ayalnesh-Worku-Belete-CV.pdf",
   links: {
     linkedin: "https://www.linkedin.com/in/ayallinked/",
     github: "https://github.com/Ayalwm",
   },
-  description:
-    "Ayalnesh Worku Belete (Ayal) is a software engineer, product builder and co-founder of Finot Technologies in Bahir Dar, Ethiopia. Selected work, experience and contact.",
 };
 
 export const nav = [
@@ -27,126 +31,250 @@ export const nav = [
   { label: "Contact", href: "#contact" },
 ];
 
-export type Project = {
+/* ------------------------------------------------------------------ */
+/* Tailors: the lead case study                                        */
+/* ------------------------------------------------------------------ */
+
+export const tailors = {
+  name: "Tailors",
+  kicker: "Mobile product · Finot Technologies",
+  headline: "A tailor shop, run from the phone it already has.",
+  summary:
+    "A bilingual shop app for tailoring businesses: customers, measurements, orders, sewing progress, payments, ready-made sales and shop expenses, in Amharic and English, online or off.",
+  meta: [
+    { label: "Role", value: "Co-founder · Flutter app, NestJS API, data model" },
+    { label: "Stack", value: "Flutter, NestJS, PostgreSQL, Docker" },
+    { label: "Status", value: "Released on Google Play, Android" },
+    { label: "Year", value: "2026" },
+  ],
+  links: [{ label: "Privacy & support", href: "https://tailors.finot.tech/privacy.html" }],
+  screens: [
+    { src: "/work/tailors-home.webp", caption: "Shop home: what's pending, ready, owed and paid" },
+    { src: "/work/tailors-measurements.webp", caption: "Measurements per garment, in cm or inches" },
+    { src: "/work/tailors-orders.webp", caption: "Orders by stage, including group orders" },
+    { src: "/work/tailors-order-detail.webp", caption: "One order: balance, tailor, measurements" },
+    { src: "/work/tailors-staff.webp", caption: "Owner, sales and tailors, each with a PIN" },
+    { src: "/work/tailors-order-amharic.webp", caption: "The same order, in Amharic" },
+  ],
+  story: [
+    {
+      label: "The problem",
+      text: "In a tailor shop, an order lives in many places at once: the customer's measurements, the agreed price, the deposit, who is sewing it, and when it is due. When those live on paper, things get lost between the counter and the sewing table.",
+    },
+    {
+      label: "Why it matters",
+      text: "Every lost measurement is a customer measured twice, and every forgotten balance is money the shop never collects. These are small shops, so each one counts.",
+    },
+    {
+      label: "Our approach",
+      text: "We built it alongside a working tailoring shop and set one test for the first version: a shop can take an order from the counter to pickup without our help. Anything that did not serve that loop waited.",
+    },
+  ],
+  workflow: [
+    { step: "Customer", text: "Find or add the customer by phone; past measurements are already there." },
+    { step: "Measure", text: "Fields per garment (kemis, shirt, suri or the shop's own), renamed in the shop's own words." },
+    { step: "Order", text: "Price, deposit and pickup date. A ticket number is generated; group orders cover weddings and families." },
+    { step: "Sew", text: "Assign a tailor, who sees a personal work queue: waiting, being sewn, ready." },
+    { step: "Pick up", text: "The balance is paid in cash, telebirr or CBE, and the order is handed over and closed." },
+  ],
+  decisions: [
+    {
+      title: "Offline first",
+      text: "Orders and payments are saved on the phone and sent when the connection returns. Local records get temporary IDs that are mapped to server IDs on sync, and a failed connection doesn't count as a failed attempt.",
+    },
+    {
+      title: "Money is never written twice",
+      text: "Payments, expenses and stock changes are idempotent, so a request replayed after a dropped connection can't record a payment twice. Unsent changes wait with the account that made them, even after sign-out.",
+    },
+    {
+      title: "Roles and PINs",
+      text: "The owner, sales staff and tailors each sign in with their own PIN and only see what they need. PINs live in Android Keystore-backed storage and are bcrypt-hashed on the server, with lockout and request throttling.",
+    },
+    {
+      title: "One shop, one boundary",
+      text: "Every shop is its own organization in PostgreSQL, and every API call is scoped to it, with isolation checks in the test scripts.",
+    },
+  ],
+  fromTheShop: {
+    intro: "What changed during the pilot, in October 2026:",
+    items: [
+      "Added a dedicated tailor role, with its own work queue, and shop settings.",
+      "A tailor can now be assigned when the order is placed, and the newest orders come first.",
+      "Removed the separate manager role, leaving owner, sales and tailor.",
+      "Simplified the screens before the Play Store release.",
+    ],
+  },
+  status: "Released on Google Play in October 2026, built in Flutter with a NestJS and PostgreSQL backend. Screens shown use the app's sample data.",
+};
+
+/* ------------------------------------------------------------------ */
+/* Other selected work                                                 */
+/* ------------------------------------------------------------------ */
+
+export type StoryProject = {
   id: string;
   index: string;
   name: string;
   kicker: string;
   summary: string;
-  body: string[];
-  role: string;
-  stack: string[];
-  status: string;
-  year: string;
-  visual: "tailors" | "verify" | "finot" | "storewise" | "image";
-  image?: { src: string; alt: string; width: number; height: number };
+  visual: "verify" | "finot" | "storewise" | "cafeteria";
+  meta: { label: string; value: string }[];
+  status: { label: string; tone: "live" | "progress" | "past" };
+  story: { label: string; text: string }[];
   links?: { label: string; href: string }[];
 };
 
-export const projects: Project[] = [
-  {
-    id: "tailors",
-    index: "01",
-    name: "Tailors",
-    kicker: "Mobile product · Finot Technologies",
-    summary:
-      "A shop app for tailoring businesses: orders, sewing progress, payments, ready-made sales and shop finances, in Amharic and English.",
-    body: [
-      "Tailors is a real product built for real tailoring workflows. We built it alongside a working tailoring shop and shaped it with feedback from the tailors who use it.",
-      "It works offline and syncs when the connection comes back. Queued requests replay safely, so an order or a payment is never saved twice or lost.",
-    ],
-    role: "Co-founder · Mobile & backend engineering",
-    stack: ["Flutter", "NestJS", "PostgreSQL"],
-    status: "Live on Google Play",
-    year: "2026",
-    visual: "tailors",
-    links: [{ label: "Privacy & support", href: "https://tailors.finot.tech/privacy.html" }],
-  },
+export const projects: StoryProject[] = [
   {
     id: "finot-verify",
     index: "02",
     name: "Finot Verify",
     kicker: "Product in development · Finot Technologies",
     summary:
-      "A shop app that checks an Ethiopian payment against the bank's or wallet's own receipt before the goods are handed over.",
-    body: [
-      "It is being built now under Finot Technologies. I'll share more here once it ships.",
-    ],
-    role: "Co-founder · Product & engineering",
-    stack: ["In progress"],
-    status: "In development",
-    year: "2026",
+      "A shop app that checks an Ethiopian bank or wallet payment against the bank's own receipt before goods are handed over.",
     visual: "verify",
+    meta: [
+      { label: "Role", value: "Co-founder · product & engineering" },
+      { label: "Being built with", value: "Flutter, FastAPI" },
+    ],
+    status: { label: "In development, not launched", tone: "progress" },
+    story: [
+      {
+        label: "The problem",
+        text: "Shops hand goods over once a payment looks done. Finot Verify is about checking that it actually happened first.",
+      },
+      {
+        label: "Approach",
+        text: "It reads the public receipt the customer has already shared, directly from the bank's or wallet's own receipt page. It is not a bank product, and receipts are not passed to any other verifier.",
+      },
+      {
+        label: "Where it comes from",
+        text: "It builds on the payment verification work I did in 2025 for CBE, BOA and Telebirr receipts.",
+      },
+    ],
   },
   {
     id: "finot",
     index: "03",
     name: "Finot Technologies",
-    kicker: "Company · Co-founded 2026",
+    kicker: "Company · co-founded 2026",
     summary:
-      "A software company I started with two fellow engineers. We make websites, mobile apps and business software around real needs.",
-    body: [
-      "The three of us first worked together on a university project: an order system for our staff cafeteria, which replaced paper orders and is still in use today. That project showed us that working software and software that fits a place are not the same thing.",
-      "Finot is where we keep doing that work, for clients and for our own products. It is also where my work grew past writing code, into building whole products.",
-    ],
-    role: "Co-founder & software developer",
-    stack: ["Flutter", "NestJS", "PostgreSQL", "Docker"],
-    status: "Since August 2026",
-    year: "2026—",
+      "A small software company I started with two fellow engineers. We build websites, mobile apps and business software around real needs, for clients and as our own products.",
     visual: "finot",
+    meta: [
+      { label: "Role", value: "Co-founder & software developer" },
+      { label: "Based in", value: "Bahir Dar, Ethiopia" },
+    ],
+    status: { label: "Since August 2026", tone: "live" },
     links: [{ label: "finot.tech", href: "https://finot.tech" }],
+    story: [
+      {
+        label: "How it started",
+        text: "The three of us first built software together at university: the cafeteria order system further down this page. Finot is where we kept working together.",
+      },
+      {
+        label: "What it changed",
+        text: "Running our own product means the work doesn't stop at code: a Play Store listing, a privacy policy, account deletion, support email, and deciding what the first version leaves out.",
+      },
+      {
+        label: "Now",
+        text: "Tailors is released, Finot Verify is in development, and we take on client work alongside them.",
+      },
+    ],
   },
   {
     id: "storewise",
     index: "04",
     name: "Storewise",
-    kicker: "Simtrak Solutions · Remote internship",
+    kicker: "Simtrak Solutions · remote internship",
     summary:
-      "A B2B growth and fulfilment platform for brands, built by Simtrak Solutions in India. I worked on it remotely with their team for just over a year.",
-    body: [
-      "I built error reporting across the shared React/Next.js and FastAPI codebases: frontend and backend errors, with stack traces and debug details, post straight to the team's Mattermost channel through an incoming webhook. Issues could be traced without anyone reporting them by hand.",
-      "I also redesigned key UI components and built an API that raises a user's file upload limit, with validation on both the frontend and backend.",
-    ],
-    role: "Software development intern",
-    stack: ["React", "Next.js", "FastAPI", "Mattermost webhooks"],
-    status: "Oct 2024 — Nov 2025",
-    year: "2024—2025",
+      "Storewise is a B2B growth and fulfilment platform built by Simtrak Solutions in India. I worked on it remotely, part-time, with their team for just over a year.",
     visual: "storewise",
+    meta: [
+      { label: "Role", value: "Software development intern" },
+      { label: "Stack", value: "React, Next.js, FastAPI" },
+      { label: "When", value: "Oct 2024 — Nov 2025" },
+    ],
+    status: { label: "Internship completed", tone: "past" },
     links: [{ label: "storewise.in", href: "https://storewise.in/" }],
+    story: [
+      {
+        label: "The problem",
+        text: "When something broke, tracing it meant back-and-forth between people: someone noticed, someone reported it, someone went looking for the error.",
+      },
+      {
+        label: "What I built",
+        text: "Error reporting across the shared React/Next.js and FastAPI codebases. Frontend and backend errors now post, with stack traces and debug details, to the team's Mattermost channel through an incoming webhook.",
+      },
+      {
+        label: "Also",
+        text: "I redesigned some key UI components and built an API that raises a user's file upload limit, with validation on both ends. The rest was everyday team work: features, API integration, testing and debugging.",
+      },
+    ],
   },
   {
     id: "cafeteria",
     index: "05",
     name: "Cafeteria Order System",
-    kicker: "University project · Team of three",
+    kicker: "University project · team of three",
     summary:
       "An order system for the Bahir Dar University staff cafeteria that replaced paper orders and hand-added daily totals.",
-    body: [
-      "The cashier enters each order and prints a slip; waiters work from the paper, not from another app. Managers handle the menu, prices and reports.",
-      "It ran at the staff cafeteria for two years. The library cafeteria then bought it, and it is still in use.",
+    visual: "cafeteria",
+    meta: [
+      { label: "Role", value: "Full-stack developer" },
+      { label: "Stack", value: "MongoDB, Express, React, Node.js" },
+      { label: "When", value: "2024 — 2025" },
     ],
-    role: "Full-stack developer",
-    stack: ["MongoDB", "Express", "React", "Node.js"],
-    status: "In use",
-    year: "2024—2025",
-    visual: "image",
-    image: { src: "/work/oms.webp", alt: "Screens from the cafeteria order system: order entry, menu and reports", width: 848, height: 627 },
+    status: { label: "Still in use", tone: "live" },
+    story: [
+      {
+        label: "The problem",
+        text: "Orders were written on paper and totals were added up by hand at the end of the day, which was slow and easy to get wrong.",
+      },
+      {
+        label: "Approach",
+        text: "We fitted it to how the cafeteria already worked. The cashier enters the order and prints a slip, and the waiters work from the paper, not from another app. Managers handle the menu, prices and reports.",
+      },
+      {
+        label: "Built",
+        text: "A MERN app on one computer, with the server on the same machine and separate cashier and manager accounts. No dedicated server was needed.",
+      },
+      {
+        label: "Outcome",
+        text: "It ran at the staff cafeteria for two years. Then the library cafeteria bought it, and it is still in use.",
+      },
+    ],
   },
 ];
+
+/* ------------------------------------------------------------------ */
+/* Experiments                                                         */
+/* ------------------------------------------------------------------ */
 
 export type Experiment = {
   name: string;
   note: string;
+  kind: "Prototype" | "Learning" | "Practice";
   stack: string;
   year: string;
   href: string;
   image?: string;
 };
 
+// Add new experiments at the top.
 export const experiments: Experiment[] = [
   {
-    name: "Payment Verification API",
+    name: "Problem solving log",
+    note: "100+ LeetCode, HackerRank and Codeforces solutions",
+    kind: "Practice",
+    stack: "Python",
+    year: "2026",
+    href: "https://github.com/Ayalwm/code-solution",
+  },
+  {
+    name: "Payment verification API",
     note: "Checks CBE, BOA and Telebirr payments from an ID or a receipt screenshot",
+    kind: "Prototype",
     stack: "FastAPI · OCR · Playwright",
     year: "2025",
     href: "https://github.com/Ayalwm/payment_verification",
@@ -154,6 +282,7 @@ export const experiments: Experiment[] = [
   {
     name: "Guesthouse API",
     note: "Rooms, guests and bookings with JWT auth and roles",
+    kind: "Learning",
     stack: "NestJS · PostgreSQL",
     year: "2025",
     href: "https://github.com/Ayalwm/guesthouse_backend",
@@ -161,6 +290,7 @@ export const experiments: Experiment[] = [
   {
     name: "Support desk with live chat",
     note: "Tickets, real-time chat with staff, email reminders",
+    kind: "Learning",
     stack: "Django · Channels · Celery",
     year: "2025",
     href: "https://github.com/Ayalwm/customer_support",
@@ -169,6 +299,7 @@ export const experiments: Experiment[] = [
   {
     name: "Task board",
     note: "Built in two days for an internship assessment",
+    kind: "Practice",
     stack: "React",
     year: "2024",
     href: "https://task-manager-lac-kappa.vercel.app/boards",
@@ -177,6 +308,7 @@ export const experiments: Experiment[] = [
   {
     name: "Rick and Morty explorer",
     note: "My first Vue app, on a public GraphQL API",
+    kind: "Learning",
     stack: "Vue · GraphQL",
     year: "2024",
     href: "https://ricky-and-morty-ashy.vercel.app/",
@@ -184,7 +316,8 @@ export const experiments: Experiment[] = [
   },
   {
     name: "AI poem generator",
-    note: "A topic in, a short poem out",
+    note: "Type a topic, get a short poem back",
+    kind: "Learning",
     stack: "JavaScript · AI API",
     year: "2024",
     href: "https://poem-generator-two.vercel.app/",
@@ -193,19 +326,17 @@ export const experiments: Experiment[] = [
   {
     name: "Weather",
     note: "Live weather for any city",
+    kind: "Learning",
     stack: "JavaScript · REST",
     year: "2024",
     href: "https://week7-ochre-tau.vercel.app/",
     image: "/work/weather.webp",
   },
-  {
-    name: "Problem solving log",
-    note: "100+ LeetCode, HackerRank and Codeforces solutions",
-    stack: "Python",
-    year: "2026",
-    href: "https://github.com/Ayalwm/code-solution",
-  },
 ];
+
+/* ------------------------------------------------------------------ */
+/* Experience, education, skills, curiosities                          */
+/* ------------------------------------------------------------------ */
 
 export type Role = {
   company: string;
@@ -234,17 +365,17 @@ export const experience: Role[] = [
     period: "Jul — Oct 2025",
     points: [
       "Built payment verification for CBE, BOA and Telebirr transactions.",
-      "Turned Figma designs into mobile screens in React Native and Flutter.",
+      "Turned Figma designs into mobile screens in React Native and Flutter, plus testing, debugging and feature work.",
     ],
   },
   {
-    company: "Simtrak Solutions — Storewise",
-    title: "Software Development Intern",
-    place: "Remote, India · part-time",
+    company: "Simtrak Solutions",
+    title: "Software Development Intern · Storewise",
+    place: "Remote (India), part-time",
     period: "Oct 2024 — Nov 2025",
     points: [
       "Wired error reporting from the shared React/Next.js and FastAPI codebases into the team's Mattermost channel.",
-      "Shipped frontend and backend features, API integrations and fixes on the Storewise web app.",
+      "Built frontend and backend features, API integrations and fixes on the Storewise web app.",
     ],
   },
 ];
@@ -263,7 +394,14 @@ export const training = [
   { name: "Mastercard Foundation Scholar", by: "FAWE · Tana Haik Secondary", year: "High school" },
 ];
 
-export const tools = ["TypeScript", "Dart", "Python", "React", "Next.js", "Flutter", "NestJS", "FastAPI", "PostgreSQL", "Docker"];
+// Only tools used in real work above. One line per group, no logo wall.
+export const skills = [
+  { group: "Frontend engineering", items: ["React", "Next.js", "TypeScript", "JavaScript", "Tailwind CSS"] },
+  { group: "Backend engineering", items: ["NestJS", "Node.js", "Express", "FastAPI", "Python", "REST APIs"] },
+  { group: "Mobile development", items: ["Flutter", "Dart", "React Native"] },
+  { group: "Databases & infrastructure", items: ["PostgreSQL", "MongoDB", "MySQL", "Docker", "Linux"] },
+  { group: "Tools & workflow", items: ["Git & GitHub", "Figma handoff", "Webhooks & integrations", "Testing & debugging"] },
+];
 
 // Things I'm curious about. Edit freely — each item is a topic and a line.
 export const curiosities = [

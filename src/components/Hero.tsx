@@ -4,7 +4,7 @@ import LocalTime from "./LocalTime";
 
 const lines = [
   { text: "Software engineer", className: "" },
-  { text: "Product builder", className: "italic md:pl-[14%]" },
+  { text: "Product builder", className: "italic md:pl-[7%] lg:pl-[14%]" },
   { text: "Always exploring", className: "md:pl-[4%]" },
 ];
 
@@ -55,7 +55,7 @@ export default function Hero() {
           >
             {site.name}
           </span>
-          <span className="block font-serif text-[clamp(3.1rem,11.5vw,11.5rem)] uppercase leading-[0.86] tracking-[-0.02em]">
+          <span className="block font-serif text-[clamp(3.1rem,11.5vw,11.5rem)] uppercase leading-[0.86] tracking-[-0.02em] md:whitespace-nowrap md:text-[clamp(3.1rem,10.4vw,11.5rem)]">
           {lines.map((line, i) => (
             <span key={line.text} className={`line-mask ${line.className}`}>
               <span style={{ ["--delay" as string]: `${150 + i * 120}ms` }}>
@@ -69,12 +69,12 @@ export default function Hero() {
 
         <div className="mt-auto grid grid-cols-1 gap-10 pt-14 md:grid-cols-12 md:items-end md:gap-6">
           <p
-            className="fade-in font-mono text-[11px] uppercase leading-relaxed tracking-[0.16em] text-muted md:col-span-3"
+            className="fade-in font-mono text-[11px] uppercase leading-relaxed tracking-[0.16em] text-muted md:col-span-4"
             style={{ ["--delay" as string]: "700ms" }}
           >
             Hi, I&apos;m Ayal —<br />
-            Co-founder, Finot Technologies.<br />
-            B.Sc. Software Engineering, BDU.
+            Full-stack &amp; Flutter developer<br />
+            in Bahir Dar, Ethiopia.
           </p>
 
           <div className="fade-in md:col-span-5 md:col-start-5" style={{ ["--delay" as string]: "850ms" }}>
@@ -88,6 +88,9 @@ export default function Hero() {
               </a>
               <a href="#contact" className="link-draw inline-flex items-center gap-2 pb-0.5 text-muted hover:text-ink">
                 Get in touch <ArrowUpRight size={15} strokeWidth={1.5} />
+              </a>
+              <a href={site.cv} download className="link-draw inline-flex items-center gap-2 pb-0.5 text-muted hover:text-ink">
+                CV <span className="font-mono text-[10px]">PDF</span>
               </a>
             </div>
           </div>

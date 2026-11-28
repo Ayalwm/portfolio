@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import Hero from "@/components/Hero";
 import Nav from "@/components/Nav";
 import RevealObserver from "@/components/RevealObserver";
+import Skills from "@/components/Skills";
 import Work from "@/components/Work";
 
 export default function Home() {
@@ -22,6 +23,7 @@ export default function Home() {
         <Experiments />
         <About />
         <Experience />
+        <Skills />
         <Curious />
         <Contact />
       </main>

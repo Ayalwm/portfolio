@@ -1,44 +1,9 @@
 import Image from "next/image";
-import type { Project } from "@/content/site";
-import Phone from "./Phone";
-
-function TailorsVisual() {
-  return (
-    <div className="relative flex aspect-[4/5] items-center justify-center overflow-hidden bg-forest sm:aspect-[5/4] lg:aspect-[4/5] xl:aspect-[5/4]">
-      <p className="absolute left-5 top-5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#e8dcc0]/70 md:left-7 md:top-7">
-        Tailors — Android
-      </p>
-      <p aria-hidden className="absolute -bottom-[0.18em] right-4 select-none font-serif text-[clamp(5rem,16vw,14rem)] italic leading-none text-[#e8dcc0]/[0.07]">
-        ልኬት
-      </p>
-      <div className="relative flex w-full items-center justify-center gap-[3%] px-[8%]">
-        <Phone
-          src="/work/tailors-measurements.webp"
-          alt="Tailors: entering a customer's measurements for a new order"
-          className="w-[29%] translate-y-[10%] -rotate-[4deg] transition-transform duration-700 ease-out group-hover:-translate-x-[6%] group-hover:translate-y-[6%]"
-        />
-        <Phone
-          src="/work/tailors-home.webp"
-          alt="Tailors: shop dashboard with pending orders, payments and ready-made sales"
-          className="relative z-10 w-[33%] transition-transform duration-700 ease-out group-hover:-translate-y-[4%]"
-          priority
-        />
-        <Phone
-          src="/work/tailors-amharic.webp"
-          alt="Tailors: the same dashboard in Amharic"
-          className="w-[29%] translate-y-[10%] rotate-[4deg] transition-transform duration-700 ease-out group-hover:translate-x-[6%] group-hover:translate-y-[6%]"
-        />
-      </div>
-      <p className="absolute bottom-5 left-5 font-mono text-[10px] uppercase tracking-[0.18em] text-[#e8dcc0]/70 md:bottom-7 md:left-7">
-        English · አማርኛ · Works offline
-      </p>
-    </div>
-  );
-}
+import type { StoryProject } from "@/content/site";
 
 function VerifyVisual() {
   return (
-    <div className="relative flex aspect-[4/5] flex-col justify-between overflow-hidden border border-line bg-paper p-5 sm:aspect-[5/4] md:p-7 lg:aspect-[4/5] xl:aspect-[5/4]">
+    <div className="relative flex aspect-[4/5] flex-col justify-between overflow-hidden border border-line bg-paper p-5 sm:aspect-[16/10] md:p-7 lg:aspect-[4/5] xl:aspect-[5/4]">
       <div className="flex items-start justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
         <span>Finot Verify</span>
         <span className="flex items-center gap-2">
@@ -70,7 +35,7 @@ function VerifyVisual() {
 
 function FinotVisual() {
   return (
-    <div className="relative flex aspect-[4/5] flex-col items-center justify-center overflow-hidden bg-navy sm:aspect-[5/4] lg:aspect-[4/5] xl:aspect-[5/4]">
+    <div className="relative flex aspect-[4/5] flex-col items-center justify-center overflow-hidden bg-navy sm:aspect-[16/10] lg:aspect-[4/5] xl:aspect-[5/4]">
       <p className="absolute left-5 top-5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/50 md:left-7 md:top-7">
         Bahir Dar, Ethiopia
       </p>
@@ -133,28 +98,30 @@ function StorewiseVisual() {
   );
 }
 
-function ImageVisual({ project }: { project: Project }) {
-  if (!project.image) return null;
+function CafeteriaVisual() {
   return (
-    <div className="relative overflow-hidden border border-line bg-paper p-4 md:p-8">
-      <div className="overflow-hidden">
+    <div className="relative overflow-hidden border border-line bg-paper p-4 sm:p-8">
+      <div className="mb-4 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+        <span>Cashier · Menu · Reports</span>
+        <span>2024 — 2025</span>
+      </div>
+      <div className="overflow-hidden border border-ink/10">
         <Image
-          src={project.image.src}
-          alt={project.image.alt}
-          width={project.image.width}
-          height={project.image.height}
+          src="/work/oms.webp"
+          alt="Screens from the cafeteria order system: order entry, menu and daily reports"
+          width={848}
+          height={627}
           sizes="(min-width: 1024px) 50vw, 100vw"
-          className="w-full transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
+          className="w-full transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]"
         />
       </div>
+      <p className="mt-4 font-serif text-xl italic leading-snug md:text-2xl">&ldquo;The waiters follow the paper, not an app.&rdquo;</p>
     </div>
   );
 }
 
-export default function WorkVisual({ project }: { project: Project }) {
+export default function WorkVisual({ project }: { project: StoryProject }) {
   switch (project.visual) {
-    case "tailors":
-      return <TailorsVisual />;
     case "verify":
       return <VerifyVisual />;
     case "finot":
@@ -162,6 +129,6 @@ export default function WorkVisual({ project }: { project: Project }) {
     case "storewise":
       return <StorewiseVisual />;
     default:
-      return <ImageVisual project={project} />;
+      return <CafeteriaVisual />;
   }
 }

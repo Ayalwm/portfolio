@@ -13,26 +13,29 @@ const serif = Instrument_Serif({
   variable: "--font-serif",
 });
 
-const title = `${site.name} — Software engineer & product builder`;
-
 export const metadata: Metadata = {
   metadataBase: new URL(site.url),
-  title: { default: title, template: `%s — ${site.shortName}` },
+  title: { default: site.title, template: `%s | ${site.name}` },
   description: site.description,
+  applicationName: site.name,
   authors: [{ name: site.name, url: site.url }],
-  keywords: ["Ayalnesh Worku Belete", "Ayal", "software engineer", "product builder", "Finot Technologies", "Bahir Dar", "Ethiopia", "Flutter", "NestJS"],
+  creator: site.name,
   alternates: { canonical: "/" },
   openGraph: {
-    type: "website",
+    type: "profile",
     url: site.url,
     siteName: site.name,
-    title,
+    title: site.title,
     description: site.description,
     locale: "en_US",
+    firstName: "Ayalnesh",
+    lastName: "Worku Belete",
+    username: "Ayalwm",
   },
-  twitter: { card: "summary_large_image", title, description: site.description },
-  robots: { index: true, follow: true },
+  twitter: { card: "summary_large_image", title: site.title, description: site.description },
+  robots: { index: true, follow: true, googleBot: { index: true, follow: true, "max-image-preview": "large" } },
   verification: { google: site.googleSiteVerification },
+  category: "technology",
 };
 
 export const viewport: Viewport = {
@@ -41,24 +44,64 @@ export const viewport: Viewport = {
   initialScale: 1,
 };
 
-const personJsonLd = {
+const personId = `${site.url}/#person`;
+
+const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "Person",
-  name: site.name,
-  alternateName: site.shortName,
-  url: site.url,
-  jobTitle: "Software Engineer",
-  worksFor: { "@type": "Organization", name: "Finot Technologies", url: "https://finot.tech" },
-  alumniOf: { "@type": "CollegeOrUniversity", name: "Bahir Dar University" },
-  address: { "@type": "PostalAddress", addressLocality: "Bahir Dar", addressCountry: "ET" },
-  sameAs: [site.links.github, site.links.linkedin],
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": personId,
+      name: site.name,
+      givenName: "Ayalnesh",
+      familyName: "Worku Belete",
+      alternateName: site.shortName,
+      url: `${site.url}/`,
+      image: `${site.url}/opengraph-image`,
+      jobTitle: site.jobTitle,
+      description: site.description,
+      email: `mailto:${site.email}`,
+      address: {
+        "@type": "PostalAddress",
+        addressLocality: site.city,
+        addressCountry: site.countryCode,
+      },
+      homeLocation: { "@type": "Place", name: `${site.city}, ${site.country}` },
+      worksFor: { "@type": "Organization", name: "Finot Technologies", url: "https://finot.tech" },
+      alumniOf: { "@type": "CollegeOrUniversity", name: "Bahir Dar University" },
+      knowsAbout: ["Software engineering", "Full-stack development", "Flutter", "NestJS", "React", "Next.js", "PostgreSQL", "FastAPI", "Product development"],
+      sameAs: [site.links.linkedin, site.links.github],
+    },
+    {
+      "@type": "WebSite",
+      "@id": `${site.url}/#website`,
+      url: `${site.url}/`,
+      name: site.name,
+      description: site.description,
+      inLanguage: "en",
+      author: { "@id": personId },
+      publisher: { "@id": personId },
+    },
+    {
+      "@type": "ProfilePage",
+      "@id": `${site.url}/#profile`,
+      url: `${site.url}/`,
+      name: site.title,
+      isPartOf: { "@id": `${site.url}/#website` },
+      mainEntity: { "@id": personId },
+    },
+  ],
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable}`}>
+    <html lang="en" className={`${sans.variable} ${mono.variable} ${serif.variable}`} suppressHydrationWarning>
+      <head>
+        {/* Scroll reveals only hide content once JS is running; crawlers and no-JS visitors see everything. */}
+        <script dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }} />
+      </head>
       <body className="grain font-sans antialiased">
-        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(personJsonLd) }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
         {children}
       </body>
     </html>

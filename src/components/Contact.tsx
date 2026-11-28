@@ -1,4 +1,4 @@
-import { ArrowUpRight } from "lucide-react";
+import { ArrowUpRight, Download } from "lucide-react";
 import { site } from "@/content/site";
 import CopyEmail from "./CopyEmail";
 import SectionLabel from "./SectionLabel";
@@ -11,7 +11,7 @@ const elsewhere = [
 export default function Contact() {
   return (
     <section id="contact" aria-labelledby="contact-title" className="mx-auto max-w-frame px-5 py-24 md:px-10 md:py-40">
-      <SectionLabel index="06" className="reveal">
+      <SectionLabel index="07" className="reveal">
         Contact
       </SectionLabel>
 
@@ -41,6 +41,13 @@ export default function Contact() {
           </a>
           <div className="mt-6 flex flex-wrap items-center gap-x-8 gap-y-4">
             <CopyEmail email={site.email} />
+            <a
+              href={site.cv}
+              download
+              className="inline-flex items-center gap-2 bg-ink px-4 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-accent"
+            >
+              <Download size={14} strokeWidth={1.5} /> Download CV <span className="sr-only">(PDF)</span>
+            </a>
             {elsewhere.map((l) => (
               <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" className="link-draw inline-flex items-center gap-1.5 pb-0.5 text-sm">
                 {l.label} <ArrowUpRight size={14} strokeWidth={1.5} />

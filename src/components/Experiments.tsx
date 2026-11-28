@@ -2,8 +2,22 @@
 import Image from "next/image";
 import { useRef, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
-import { experiments } from "@/content/site";
+import { experiments, type Experiment } from "@/content/site";
 import SectionLabel from "./SectionLabel";
+
+const kindStyle: Record<Experiment["kind"], string> = {
+  Prototype: "border-accent/50 text-accent",
+  Learning: "border-ink/25 text-ink",
+  Practice: "border-ink/15 text-muted",
+};
+
+function Kind({ kind }: { kind: Experiment["kind"] }) {
+  return (
+    <span className={`inline-block border px-1.5 py-0.5 font-mono text-[9px] uppercase tracking-[0.14em] ${kindStyle[kind]}`}>
+      {kind}
+    </span>
+  );
+}
 
 export default function Experiments() {
   const preview = useRef<HTMLDivElement>(null);
@@ -30,7 +44,8 @@ export default function Experiments() {
             </h2>
           </div>
           <p className="max-w-sm self-end text-[15px] leading-relaxed text-muted md:col-span-4 md:col-start-9">
-            Where I try a stack, test an idea or learn something properly. Code and live demos are linked.
+            Not products: this is where I try a stack, test an idea or practise until something sticks. Each one
+            links to its code or a live demo.
           </p>
         </div>
 
@@ -69,7 +84,7 @@ export default function Experiments() {
                   className="group grid grid-cols-[3rem_1fr_auto] items-baseline gap-x-4 gap-y-1 py-5 md:grid-cols-12 md:gap-x-6 md:py-6"
                 >
                   <span className="font-mono text-[11px] text-muted md:col-span-1">{exp.year}</span>
-                  <span className="font-serif text-2xl leading-tight transition-transform duration-500 ease-out group-hover:translate-x-2 md:col-span-4 md:text-4xl">
+                  <span className="font-serif text-2xl leading-tight transition-transform duration-500 ease-out group-hover:translate-x-2 md:col-span-4 md:text-[2.1rem]">
                     {exp.name}
                   </span>
                   <ArrowUpRight
@@ -77,7 +92,13 @@ export default function Experiments() {
                     strokeWidth={1.5}
                     className="row-span-2 self-center text-muted transition-[color,transform] duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-accent md:order-last md:col-span-1 md:row-span-1 md:justify-self-end"
                   />
-                  <span className="col-start-2 text-sm text-muted md:col-span-4 md:col-start-auto">{exp.note}</span>
+                  <span className="col-start-2 text-sm text-muted md:col-span-3 md:col-start-auto">{exp.note}</span>
+                  <span className="col-start-2 md:order-first md:col-span-1 md:col-start-auto md:hidden">
+                    <Kind kind={exp.kind} />
+                  </span>
+                  <span className="hidden md:col-span-1 md:block">
+                    <Kind kind={exp.kind} />
+                  </span>
                   <span className="col-start-2 font-mono text-[11px] uppercase tracking-[0.14em] text-muted md:col-span-2 md:col-start-auto md:text-right">
                     {exp.stack}
                   </span>
