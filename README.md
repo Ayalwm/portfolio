@@ -1,20 +1,29 @@
-# Personal portfolio (Next.js)
+# Ayalnesh Worku Belete — portfolio
 
-My personal portfolio website, built with **Next.js** (App Router), **TypeScript** and **Tailwind CSS**. It introduces me, lists my projects and work, and has a contact form.
+The personal website of **Ayalnesh Worku Belete (Ayal)**: software engineer, product builder and co-founder of Finot Technologies.
 
 **Live:** https://portfolio-ayal.vercel.app/
 
+An editorial, single-page site: warm ivory paper, Instrument Serif display type with Geist for text, a 12-column grid, and quiet motion (masked headline reveal, scroll reveals, hover details) that switches off for people who prefer reduced motion.
+
 ## Sections
 
-- **Hero** with photo and intro
-- **About**
-- **Projects**: cards for each project with description, tech and link (data lives in `src/app/component/projects.js`)
-- **Contact**: form that sends messages straight to my inbox with EmailJS
-- Navbar and footer
+1. **Hero**: who I am in three lines
+2. **Selected work**: Tailors, Finot Verify, Finot Technologies, Storewise (Simtrak Solutions), Cafeteria Order System
+3. **Experiments**: smaller builds with code and live demos, with a hover preview
+4. **About** and **Experience**
+5. **Things I'm curious about**
+6. **Contact**
+
+## Editing content
+
+All copy lives in [`src/content/site.ts`](src/content/site.ts): projects, experiments, experience, education, curiosities and links. Layout components in `src/components/` read from it, so content changes never touch layout code. Images live in `public/work/`.
 
 ## Tech
 
-Next.js · React · TypeScript · Tailwind CSS · EmailJS · Heroicons / React Icons
+Next.js (App Router) · React · TypeScript · Tailwind CSS · Lucide icons. No other runtime dependencies.
+
+SEO: metadata and Open Graph tags, a generated OG image (`src/app/opengraph-image.tsx`), JSON-LD `Person` data, `sitemap.xml` and `robots.txt`.
 
 ## Run locally
 
@@ -23,26 +32,8 @@ npm install
 npm run dev
 ```
 
-Open http://localhost:3000.
+Open http://localhost:3000. Production build: `npm run build && npm start`.
 
-To make the contact form work, set your EmailJS service ID, template ID and public key in `src/app/component/contact.tsx`.
+## Google Search Console
 
-## Updating projects
-
-Add or edit an entry in `src/app/component/projects.js`:
-
-```js
-{
-  name: "Project name",
-  description: "What it does",
-  link: "https://github.com/Ayalwm/...",
-  language: "Tech used",
-  image: "/image/your-screenshot.png",
-}
-```
-
-## Build
-
-```bash
-npm run build && npm start
-```
+Add the site as a URL-prefix property, choose the **HTML tag** method, and set the code as the `GOOGLE_SITE_VERIFICATION` environment variable in Vercel, then redeploy. Submit `https://portfolio-ayal.vercel.app/sitemap.xml` under Sitemaps.

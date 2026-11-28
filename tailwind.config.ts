@@ -1,33 +1,27 @@
-import type { Config } from 'tailwindcss';
-
-const noScrollbarPlugin = ({ addUtilities }: { addUtilities: Function }) => {
-  addUtilities(
-    {
-      ".no-scrollbar": {
-        "scrollbar-width": "none", /* Firefox */
-        "-ms-overflow-style": "none", /* IE 10+ */
-      },
-      ".no-scrollbar::-webkit-scrollbar": {
-        display: "none", /* Chrome, Safari, Edge */
-      },
-    },
-    ["responsive", "hover"] // Optional variants
-  );
-};
+import type { Config } from "tailwindcss";
 
 export default {
-  content: [
-    "./src/pages/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/components/**/*.{js,ts,jsx,tsx,mdx}",
-    "./src/app/**/*.{js,ts,jsx,tsx,mdx}",
-  ],
+  content: ["./src/**/*.{ts,tsx}"],
   theme: {
     extend: {
       colors: {
-        background: "var(--background)",
-        foreground: "var(--foreground)",
+        ivory: "var(--ivory)",
+        paper: "var(--paper)",
+        ink: "var(--ink)",
+        muted: "var(--muted)",
+        line: "var(--line)",
+        accent: "var(--accent)",
+        forest: "var(--forest)",
+        navy: "var(--navy)",
       },
+      fontFamily: {
+        serif: ["var(--font-serif)", "Georgia", "serif"],
+        sans: ["var(--font-sans)", "system-ui", "sans-serif"],
+        mono: ["var(--font-mono)", "ui-monospace", "monospace"],
+      },
+      maxWidth: { frame: "88rem" },
+      transitionTimingFunction: { out: "cubic-bezier(0.16, 1, 0.3, 1)" },
     },
   },
-  plugins: [noScrollbarPlugin],
+  plugins: [],
 } satisfies Config;
