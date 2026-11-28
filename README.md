@@ -1,36 +1,48 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Personal portfolio (Next.js)
 
-## Getting Started
+My personal portfolio website, built with **Next.js** (App Router), **TypeScript** and **Tailwind CSS**. It introduces me, lists my projects and work, and has a contact form.
 
-First, run the development server:
+**Live:** https://portfolio-ayal.vercel.app/
+
+## Sections
+
+- **Hero** with photo and intro
+- **About**
+- **Projects**: cards for each project with description, tech and link (data lives in `src/app/component/projects.js`)
+- **Contact**: form that sends messages straight to my inbox with EmailJS
+- Navbar and footer
+
+## Tech
+
+Next.js · React · TypeScript · Tailwind CSS · EmailJS · Heroicons / React Icons
+
+## Run locally
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+To make the contact form work, set your EmailJS service ID, template ID and public key in `src/app/component/contact.tsx`.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Updating projects
 
-## Learn More
+Add or edit an entry in `src/app/component/projects.js`:
 
-To learn more about Next.js, take a look at the following resources:
+```js
+{
+  name: "Project name",
+  description: "What it does",
+  link: "https://github.com/Ayalwm/...",
+  language: "Tech used",
+  image: "/image/your-screenshot.png",
+}
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Build
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+```bash
+npm run build && npm start
+```
