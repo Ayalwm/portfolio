@@ -1,30 +1,12 @@
-import CaseNav from "@/components/CaseNav";
+import Link from "next/link";
+import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
-import SectionLabel from "@/components/SectionLabel";
-import TailorsHero from "@/components/TailorsHero";
-import { pages, tailors, tailorsDeep } from "@/content/site";
+import NextLink from "@/components/NextLink";
+import PhoneDemo from "@/components/PhoneDemo";
+import { pages, tailors, tailorsShort } from "@/content/site";
 import { absoluteUrl, breadcrumbs, pageMetadata, personRef } from "@/lib/seo";
 
 export const metadata = pageMetadata("tailors", { ogType: "article" });
-
-// Roles & PINs get their own section below, so they are left out of the decisions list.
-const decisions = tailors.decisions.filter((d) => d.title !== "Roles and PINs");
-
-function Block({ index, label, title, id, children }: { index: string; label: string; title: React.ReactNode; id: string; children: React.ReactNode }) {
-  return (
-    <section aria-labelledby={id} className="grid grid-cols-1 gap-10 border-t border-ink pt-8 md:grid-cols-12 md:gap-6 md:pt-10">
-      <div className="reveal md:col-span-4">
-        <SectionLabel index={index}>{label}</SectionLabel>
-        <h2 id={id} className="mt-6 font-serif text-[clamp(2.25rem,4vw,3.5rem)] leading-[0.95] tracking-[-0.015em]">
-          {title}
-        </h2>
-      </div>
-      <div className="reveal md:col-span-7 md:col-start-6" style={{ ["--delay" as string]: "100ms" }}>
-        {children}
-      </div>
-    </section>
-  );
-}
 
 export default function TailorsPage() {
   return (
@@ -36,19 +18,12 @@ export default function TailorsPage() {
             name: "Tailors",
             applicationCategory: "BusinessApplication",
             operatingSystem: "Android",
-            description: tailors.summary,
+            description: tailorsShort.line,
             inLanguage: ["en", "am"],
-            offers: { "@type": "Offer", price: "0", priceCurrency: "ETB" },
             publisher: { "@type": "Organization", name: "Finot Technologies", url: "https://finot.tech" },
             creator: personRef,
           },
-          {
-            "@type": "WebPage",
-            url: absoluteUrl(pages.tailors.path),
-            name: pages.tailors.title,
-            description: pages.tailors.description,
-            author: personRef,
-          },
+          { "@type": "WebPage", url: absoluteUrl(pages.tailors.path), name: pages.tailors.title, description: pages.tailors.description, author: personRef },
           breadcrumbs([
             { name: "Home", path: "/" },
             { name: "Work", path: pages.work.path },
@@ -57,99 +32,59 @@ export default function TailorsPage() {
         ]}
       />
 
-      <TailorsHero />
+      <section aria-labelledby="tailors-title" className="relative overflow-hidden bg-forest text-[#efe6d2]">
+        <p aria-hidden className="pointer-events-none absolute -right-6 top-24 select-none font-serif text-[clamp(8rem,26vw,24rem)] italic leading-none text-[#efe6d2]/[0.04]">
+          ልኬት
+        </p>
+        <div className="relative mx-auto max-w-frame px-5 pb-20 pt-28 md:px-10 md:pb-28 md:pt-36">
+          <Link href="/work" className="fade-in mb-10 inline-flex items-center gap-2 font-mono text-[11px] uppercase tracking-[0.16em] text-[#efe6d2]/65 hover:text-[#efe6d2]">
+            <ArrowLeft size={14} strokeWidth={1.5} /> All work
+          </Link>
 
-      <div className="mx-auto max-w-frame space-y-24 px-5 py-24 md:space-y-32 md:px-10 md:py-32">
-        <Block index="01" label="Architecture" id="architecture" title={<>One app, one API, one shop at a time.</>}>
-          <p className="text-lg leading-relaxed">{tailorsDeep.architecture.intro}</p>
-          <ol className="mt-8 border-b border-line">
-            {tailorsDeep.architecture.layers.map((layer, i) => (
-              <li key={layer.name} className="grid grid-cols-[2.5rem_1fr] gap-4 border-t border-line py-5 sm:grid-cols-[2.5rem_11rem_1fr]">
-                <span className="font-mono text-[11px] text-accent">{String(i + 1).padStart(2, "0")}</span>
-                <span className="font-serif text-2xl leading-tight">{layer.name}</span>
-                <span className="col-start-2 text-base leading-relaxed text-muted sm:col-start-auto">{layer.note}</span>
-              </li>
-            ))}
-          </ol>
-        </Block>
+          <div className="grid grid-cols-1 items-center gap-14 lg:grid-cols-12 lg:gap-6">
+            <div className="lg:col-span-6">
+              <h1 id="tailors-title" className="line-mask font-serif text-[clamp(4rem,12vw,10rem)] leading-[0.82] tracking-[-0.03em]">
+                <span>Tailors</span>
+              </h1>
+              <p className="fade-in mt-8 max-w-md text-xl leading-snug" style={{ ["--delay" as string]: "250ms" }}>
+                {tailorsShort.line}
+              </p>
+              <dl className="fade-in mt-10 grid max-w-md grid-cols-2 gap-x-6 gap-y-4 border-t border-[#efe6d2]/15 pt-6 text-sm" style={{ ["--delay" as string]: "350ms" }}>
+                {tailorsShort.facts.map((f) => (
+                  <div key={f.k}>
+                    <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-[#efe6d2]/60">{f.k}</dt>
+                    <dd className="mt-1">{f.v}</dd>
+                  </div>
+                ))}
+              </dl>
+              <a
+                href="https://tailors.finot.tech/privacy.html"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="link-draw fade-in mt-8 inline-flex items-center gap-1.5 pb-0.5 text-sm"
+                style={{ ["--delay" as string]: "450ms" }}
+              >
+                Privacy &amp; support <ArrowUpRight size={14} strokeWidth={1.5} />
+              </a>
+            </div>
 
-        <Block index="02" label="Sync & data integrity" id="decisions" title={<>Offline first, never twice.</>}>
-          <dl>
-            {decisions.map((d) => (
-              <div key={d.title} className="grid grid-cols-1 gap-2 border-t border-line py-6 first:border-t-0 first:pt-0 sm:grid-cols-[12rem_1fr] sm:gap-6">
-                <dt className="font-serif text-2xl leading-tight">{d.title}</dt>
-                <dd className="text-base leading-relaxed text-muted">{d.text}</dd>
-              </div>
-            ))}
-          </dl>
-        </Block>
+            <div className="fade-in lg:col-span-5 lg:col-start-8" style={{ ["--delay" as string]: "200ms" }}>
+              <PhoneDemo screens={tailors.screens} label="Tailors app screens" />
+            </div>
+          </div>
 
-        <Block index="03" label="Authentication & roles" id="auth" title={<>Everyone signs in as themselves.</>}>
-          <ul className="space-y-5">
-            {tailorsDeep.auth.map((line) => (
-              <li key={line} className="grid grid-cols-[1.25rem_1fr] text-[17px] leading-relaxed">
-                <span className="text-accent" aria-hidden>
-                  —
-                </span>
-                {line}
-              </li>
-            ))}
-          </ul>
-        </Block>
-
-        <Block index="04" label="Stack" id="stack" title={<>What it&apos;s built with.</>}>
-          <dl className="border-b border-line">
-            {[
-              ["Mobile", "Flutter (Dart), Android first"],
-              ["API", "NestJS, JWT, role guards, rate limiting"],
-              ["Data", "PostgreSQL"],
-              ["Files", "Local disk or S3-compatible storage for photos"],
-              ["Deploy", "Docker"],
-            ].map(([k, v]) => (
-              <div key={k} className="grid grid-cols-[6.5rem_1fr] gap-4 border-t border-line py-3 text-base">
-                <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{k}</dt>
-                <dd>{v}</dd>
-              </div>
-            ))}
-          </dl>
-        </Block>
-
-        <Block index="05" label="From the shop floor" id="pilot" title={<>What the pilot changed.</>}>
-          <p className="text-lg leading-relaxed">
-            We built Tailors alongside a working tailoring shop.{" "}
-            {tailors.fromTheShop.intro}
-          </p>
-          <ul className="mt-8 border-b border-line">
-            {tailors.fromTheShop.items.map((item, i) => (
-              <li key={item} className="grid grid-cols-[2.5rem_1fr] border-t border-line py-4 text-base leading-relaxed">
-                <span className="font-mono text-[11px] text-accent">{String(i + 1).padStart(2, "0")}</span>
-                {item}
-              </li>
-            ))}
-          </ul>
-        </Block>
-
-        <Block index="06" label="Lessons" id="lessons" title={<>What I&apos;d keep doing.</>}>
-          <div className="space-y-8">
-            {tailorsDeep.lessons.map((l) => (
-              <div key={l.title}>
-                <h3 className="font-serif text-2xl leading-tight md:text-3xl">{l.title}</h3>
-                <p className="mt-3 text-base leading-relaxed text-muted">{l.text}</p>
+          <div className="mt-24 grid grid-cols-1 gap-10 border-t border-[#efe6d2]/15 pt-10 md:grid-cols-3 md:gap-8">
+            {tailorsShort.notes.map((n, i) => (
+              <div key={n.title} className="reveal" style={{ ["--delay" as string]: `${i * 80}ms` }}>
+                <h2 className="font-serif text-3xl leading-tight">{n.title}</h2>
+                <p className="mt-3 text-base leading-relaxed text-[#efe6d2]/70">{n.text}</p>
               </div>
             ))}
           </div>
-        </Block>
+        </div>
+      </section>
 
-        <p className="reveal flex items-start gap-3 border-t border-line pt-6 text-sm text-muted">
-          <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-forest" aria-hidden />
-          {tailors.status}
-        </p>
-      </div>
-
-      <CaseNav
-        prev={{ label: "All work", title: "Selected work", href: "/work" }}
-        next={{ label: "Next project", title: "Finot Verify", href: "/work/finot-verify" }}
-      />
+      <NextLink next={{ href: "/work/finot-verify", title: "Finot Verify" }} />
     </>
   );
 }

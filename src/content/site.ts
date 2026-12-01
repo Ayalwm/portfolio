@@ -610,3 +610,123 @@ export const portrait = {
   height: 1041,
   alt: "Portrait of Ayalnesh Worku Belete",
 };
+
+/* ------------------------------------------------------------------ */
+/* Concise content (v4): show, don't tell                             */
+/* ------------------------------------------------------------------ */
+
+export const intro = {
+  line: "I build software for real shops, real teams and real people, from Bahir Dar.",
+  now: "Building Tailors and Finot Verify at Finot Technologies",
+  belief: "Working software and software that fits the room are not the same thing.",
+};
+
+export type WorkItem = {
+  id: string;
+  name: string;
+  line: string;
+  year: string;
+  status: string;
+  tone: "live" | "progress" | "past";
+  stack: string;
+  role: string;
+  href?: string;
+  preview: { src: string; shape: "phone" | "wide" | "icon" };
+  /** Short inline details for projects without their own page. */
+  details?: { text: string; link?: { label: string; href: string } };
+};
+
+export const workList: WorkItem[] = [
+  {
+    id: "tailors",
+    name: "Tailors",
+    line: "A shop app for tailors. Offline, Amharic and English.",
+    year: "2026",
+    status: "On Google Play",
+    tone: "live",
+    stack: "Flutter · NestJS · PostgreSQL",
+    role: "Co-founder, engineering",
+    href: "/work/tailors",
+    preview: { src: "/work/tailors-home.webp", shape: "phone" },
+  },
+  {
+    id: "finot-verify",
+    name: "Finot Verify",
+    line: "Checks a payment against the bank's own receipt.",
+    year: "2026",
+    status: "In development",
+    tone: "progress",
+    stack: "Flutter · FastAPI",
+    role: "Co-founder, product & engineering",
+    href: "/work/finot-verify",
+    preview: { src: "/work/finot-mark.webp", shape: "icon" },
+  },
+  {
+    id: "storewise",
+    name: "Storewise",
+    line: "A year with Simtrak's remote team in India.",
+    year: "2024—25",
+    status: "Internship",
+    tone: "past",
+    stack: "React · Next.js · FastAPI",
+    role: "Software development intern",
+    preview: { src: "/work/storewise.webp", shape: "wide" },
+    details: {
+      text: "I wired error reporting from the React/Next.js and FastAPI codebases into the team's Mattermost channel, so errors arrived without anyone reporting them. Plus everyday feature and API work.",
+      link: { label: "storewise.in", href: "https://storewise.in/" },
+    },
+  },
+  {
+    id: "cafeteria",
+    name: "Cafeteria Order System",
+    line: "Replaced paper orders. Still in use.",
+    year: "2024—25",
+    status: "In use",
+    tone: "live",
+    stack: "MongoDB · Express · React · Node.js",
+    role: "Full-stack, team of three",
+    preview: { src: "/work/oms.webp", shape: "wide" },
+    details: {
+      text: "Built with two classmates for our university staff cafeteria. The cashier prints a slip and the waiters follow the paper, not an app. It ran for two years, then the library cafeteria bought it.",
+    },
+  },
+];
+
+export const tailorsShort = {
+  line: "A shop app for tailoring businesses: customers, measurements, orders, payments and staff. Works offline, in Amharic and English.",
+  facts: [
+    { k: "Role", v: "Co-founder · app, API, data" },
+    { k: "Stack", v: "Flutter · NestJS · PostgreSQL" },
+    { k: "Status", v: "On Google Play, Android" },
+    { k: "Year", v: "2026" },
+  ],
+  notes: [
+    { title: "Works offline", text: "Orders and payments save on the phone and sync when the internet comes back." },
+    { title: "Never twice", text: "A payment replayed after a dropped connection is never recorded twice." },
+    { title: "Built in a real shop", text: "Shaped during a pilot with a working tailoring shop: a tailor role added, a manager role removed, screens simplified." },
+  ],
+};
+
+export const verifyShort = {
+  line: "Checks an Ethiopian bank or wallet payment against the bank's own receipt page, before the goods leave the shop.",
+  steps: [
+    { title: "The customer shares a receipt", note: "A Telebirr code, a CBE link, a reference" },
+    { title: "The app opens the bank's own receipt page", note: "No other verifier sees it" },
+    { title: "The shop sees if it's real", note: "Before handing anything over" },
+  ],
+  note: "Still being built. It grows out of the payment verification work I did in 2025.",
+};
+
+export const aboutShort = {
+  paragraphs: [
+    "I'm Ayalnesh Worku Belete, Ayal to most people. I studied Software Engineering at Bahir Dar University and finished in 2026.",
+    "My first real project was an order system for our staff cafeteria. It's still running. Since then I've worked remotely with Simtrak's team in India, built payment verification at Bekur, and co-founded Finot Technologies with the same two classmates.",
+    "Now I build products end to end, mostly in Flutter, NestJS and PostgreSQL.",
+  ],
+  timeline: [
+    { years: "2026 —", what: "Finot Technologies", role: "Co-founder" },
+    { years: "2025", what: "Bekur Technologies", role: "Junior full-stack developer" },
+    { years: "2024 — 25", what: "Simtrak Solutions", role: "Remote intern, Storewise" },
+    { years: "2021 — 26", what: "Bahir Dar University", role: "B.Sc. Software Engineering · 3.92" },
+  ],
+};

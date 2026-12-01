@@ -10,13 +10,15 @@ An editorial, multi-page site: warm ivory paper, Instrument Serif display type w
 
 | Route | What's there |
 | --- | --- |
-| `/` | Hero with a short status block, three featured projects, an About preview with photo, contact call to action |
-| `/work` | Directory of all projects, plus full stories for Storewise and the Cafeteria Order System |
-| `/work/tailors` | Tailors case study: screens, workflow, architecture, sync and idempotency, auth, stack, pilot changes, lessons |
-| `/work/finot-verify` | Finot Verify, clearly marked as in development |
-| `/experiments` | Smaller builds: prototypes, learning projects and practice, with code and demos |
-| `/about` | Photo and story, education and training, Finot Technologies (the company), experience, toolkit, curiosities |
-| `/contact` | Email, LinkedIn, GitHub, CV download |
+| `/` | Name, three-line headline, one line about me, a "Now" line, the project list (hover shows real screenshots) |
+| `/work` | The project list with details; Storewise and the cafeteria system open in place |
+| `/work/tailors` | Tap-through phone with real app screens and three short notes |
+| `/work/finot-verify` | In development: one line and a concept diagram |
+| `/experiments` | Smaller builds with code and demos |
+| `/about` | Photo, three short paragraphs, a timeline, full CV download |
+| `/contact` | Email, LinkedIn, GitHub, CV |
+
+Show, don't tell: the whole site is about 800 words. Details live in the CV.
 
 All routes are statically generated, so they work when opened directly on Vercel. Navigation, footer and scroll reveals live in `src/app/layout.tsx`.
 

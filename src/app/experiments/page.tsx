@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
-import ContactCta from "@/components/ContactCta";
 import ExperimentsList from "@/components/ExperimentsList";
 import JsonLd from "@/components/JsonLd";
 import PageIntro from "@/components/PageIntro";
@@ -9,12 +8,6 @@ import { absoluteUrl, breadcrumbs, pageMetadata, personRef } from "@/lib/seo";
 
 export const metadata = pageMetadata("experiments");
 
-const kinds = ["Prototype", "Learning", "Practice"] as const;
-const kindNote: Record<(typeof kinds)[number], string> = {
-  Prototype: "an idea tested far enough to work",
-  Learning: "built to learn a stack properly",
-  Practice: "repetition until it sticks",
-};
 
 export default function ExperimentsPage() {
   return (
@@ -42,22 +35,9 @@ export default function ExperimentsPage() {
       <PageIntro
         index="01"
         label="Experiments"
-        title={
-          <>
-            Smaller builds, side quests &amp; practice.
-          </>
-        }
-        lede="Not products: this is where I try a stack, test an idea or practise until something sticks. Each one links to its code or a live demo."
-      >
-        <dl className="fade-in mt-12 grid grid-cols-1 gap-x-8 border-t border-line pt-5 sm:grid-cols-3" style={{ ["--delay" as string]: "450ms" }}>
-          {kinds.map((k) => (
-            <div key={k} className="flex items-baseline gap-3 py-1.5 text-sm">
-              <dt className="font-mono text-[10px] uppercase tracking-[0.16em] text-accent">{k}</dt>
-              <dd className="text-muted">{kindNote[k]}</dd>
-            </div>
-          ))}
-        </dl>
-      </PageIntro>
+        title={<>Experiments<span className="text-accent">.</span></>}
+        lede="Not products. Where I try a stack or practise until it sticks."
+      />
 
       <section aria-label="Experiments list" className="mx-auto max-w-frame px-5 pb-20 md:px-10 md:pb-28">
         <div className="reveal">
@@ -72,7 +52,6 @@ export default function ExperimentsPage() {
         </p>
       </section>
 
-      <ContactCta />
     </>
   );
 }
