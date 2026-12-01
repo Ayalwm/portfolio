@@ -30,7 +30,10 @@ export default function FinotPage() {
       />
 
       <section aria-labelledby="finot-title" className="relative overflow-hidden bg-navy text-white">
-        <div className="mx-auto max-w-frame px-5 pb-24 pt-32 md:px-10 md:pb-32 md:pt-44">
+        {/* navy wool, stitched in gold */}
+        <div aria-hidden className="pointer-events-none absolute inset-0 opacity-50" style={{ backgroundImage: "repeating-linear-gradient(60deg, rgba(255,255,255,0.035) 0 2px, transparent 2px 7px), repeating-linear-gradient(-60deg, rgba(255,255,255,0.025) 0 2px, transparent 2px 7px)" }} />
+        <div aria-hidden className="pointer-events-none absolute inset-4 border border-dashed border-[#e0a54a]/40 md:inset-8" />
+        <div className="relative mx-auto max-w-frame px-5 pb-24 pt-32 md:px-10 md:pb-32 md:pt-44">
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-6">
             <div className="lg:col-span-7">
               <p className="fade-in font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">04 · The company · Since August 2026</p>

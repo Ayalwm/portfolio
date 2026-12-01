@@ -144,6 +144,34 @@ body {
   to { opacity: 1; transform: none; }
 }
 
+/* Made to Measure */
+.pattern-grid {
+  background-image:
+    linear-gradient(rgba(23, 22, 20, 0.07) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 22, 20, 0.07) 1px, transparent 1px),
+    linear-gradient(rgba(23, 22, 20, 0.04) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(23, 22, 20, 0.04) 1px, transparent 1px);
+  background-size: 120px 120px, 120px 120px, 24px 24px, 24px 24px;
+}
+.motion .pattern-name .seam { animation: seam 1.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes seam {
+  from { stroke-dashoffset: 400; opacity: 0; }
+  to { stroke-dashoffset: 0; opacity: 0.55; }
+}
+.motion .stitch-in { animation: stitch 0.45s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes stitch {
+  from { opacity: 0; transform: translate(6px, 6px); }
+  to { opacity: 1; transform: none; }
+}
+/* pinked (zig-zag) edge, like fabric cut with pinking shears */
+.pinked {
+  --z: 7px;
+  mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%;
+  -webkit-mask:
+    conic-gradient(from -45deg at bottom, #0000, #000 1deg 89deg, #0000 90deg) 50% / calc(2 * var(--z)) 100%;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scroll-cue, .err-travel { animation: none; }
   html { scroll-behavior: auto; }

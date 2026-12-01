@@ -1,7 +1,6 @@
 import JsonLd from "@/components/JsonLd";
-import Destinations from "@/components/universe/Destinations";
-import Opening from "@/components/universe/Opening";
-import SystemMap from "@/components/universe/SystemMap";
+import CuttingList from "@/components/measure/CuttingList";
+import PatternHero from "@/components/measure/PatternHero";
 import { site } from "@/content/site";
 import { pageMetadata, personRef } from "@/lib/seo";
 
@@ -20,9 +19,8 @@ export default function Home() {
           mainEntity: personRef,
         }}
       />
-      <Opening />
-      <SystemMap />
-      <Destinations />
+      <PatternHero />
+      <CuttingList />
     </>
   );
 }

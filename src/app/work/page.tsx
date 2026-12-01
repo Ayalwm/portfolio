@@ -33,8 +33,12 @@ export default function WorkPage() {
         ]}
       />
 
-      <header className="bg-ivory">
-        <div className="mx-auto flex max-w-frame flex-col gap-6 px-5 pb-16 pt-32 md:flex-row md:items-end md:justify-between md:px-10 md:pb-20 md:pt-44">
+      <header className="relative overflow-hidden bg-kraft">
+        <div aria-hidden className="pattern-grid pointer-events-none absolute inset-0" />
+        <div className="relative mx-auto flex max-w-frame flex-col gap-6 px-5 pb-16 pt-32 md:flex-row md:items-end md:justify-between md:px-10 md:pb-20 md:pt-44">
+          <p className="absolute left-5 top-24 font-mono text-[10px] uppercase tracking-[0.22em] text-ink/60 md:left-10 md:top-28">
+            Piece 02 · the cutting table · <span className="text-[#b3361a]">four pieces</span>
+          </p>
           <h1 className="line-mask font-serif text-[clamp(4rem,13vw,12rem)] uppercase leading-[0.82] tracking-[-0.03em]">
             <span>
               Workshop<span className="text-accent">.</span>

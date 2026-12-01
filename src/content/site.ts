@@ -813,3 +813,30 @@ export const philosophy = [
   "Build the one loop that matters first.",
   "Offline is the normal case, not the edge case.",
 ];
+
+/* ------------------------------------------------------------------ */
+/* v6: Made to Measure                                                */
+/* ------------------------------------------------------------------ */
+
+export const madeToMeasure = {
+  identity: ["Software engineer", "Product builder", "Creative thinker"],
+  statement: "I turn ideas into things that work.",
+};
+
+// The notches the thread can be stitched through on the homepage.
+export const notches = [
+  { id: "workshop", label: "Workshop", href: "/work", line: "Tailors, Finot Verify, Storewise and the cafeteria system.", links: ["Finot", "Archive"] },
+  { id: "archive", label: "Archive", href: "/about#archive", line: "2021 to now: Bahir Dar University, Simtrak, Bekur, Finot.", links: ["Workshop", "Person"] },
+  { id: "lab", label: "Laboratory", href: "/experiments", line: "Prototypes, learning projects and practice, with code and demos.", links: ["Workshop"] },
+  { id: "finot", label: "Finot", href: "/finot", line: "The company I co-founded. Tailors is ours; Finot Verify is next.", links: ["Workshop", "Archive"] },
+  { id: "person", label: "The person", href: "/about", line: "Photo, story, and what I hold on to.", links: ["Archive"] },
+];
+
+export const glance = [
+  { k: "Role", v: "Software engineer · co-founder, Finot Technologies" },
+  { k: "Builds", v: "Full-stack web and Flutter apps" },
+  { k: "Stack", v: "Flutter · NestJS · PostgreSQL · React · Next.js · FastAPI" },
+  { k: "Experience", v: "Finot (2026—) · Bekur (2025) · Simtrak, remote (2024—25)" },
+  { k: "Education", v: "B.Sc. Software Engineering, Bahir Dar University · 3.92" },
+  { k: "Based in", v: "Bahir Dar, Ethiopia · UTC+3" },
+];

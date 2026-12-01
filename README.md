@@ -6,20 +6,22 @@ The personal website of **Ayalnesh Worku Belete (Ayal)**: software engineer, pro
 
 An editorial, multi-page site: warm ivory paper, Instrument Serif display type with Geist for text, a 12-column grid, and quiet entrance motion. Motion is opt-in: content is visible by default, and animations only run when the page is on screen and the visitor hasn't asked for reduced motion.
 
-## Pages
+## Concept: Made to Measure
+
+The site is a tailor's pattern room. Software that fits is the idea behind Tailors, the flagship, and behind how I build.
 
 | Route | Room |
 | --- | --- |
-| `/` | Entrance: a Three.js lattice in a dark space, the name, and an interactive map of the work |
-| `/work` | Workshop: each project as its own installation (Tailors desk, Verify receipt scan, Storewise error path) |
-| `/work/tailors` | Tailors: a tailoring workspace that reveals real app screens, and the engineering decisions by layer |
-| `/work/finot-verify` | Finot Verify, in development: the concept, in its own dark green and gold |
+| `/` | The pattern sheet: the name cut like a pattern piece, and the signature interaction — hold a needle on a red thread (real rope physics) and stitch it through a notch to see what each part of the work connects to. Then the cutting list (projects) and the envelope back (facts at a glance) |
+| `/work` | The cutting table: Tailors desk, Finot Verify receipt scan, Storewise error path, the cafeteria system |
+| `/work/tailors` | A tailoring workspace that reveals real app screens, and the engineering decisions by layer |
+| `/work/finot-verify` | In development: the concept, in dark green and gold |
 | `/experiments` | Laboratory: a live canvas sketch and draggable experiment specimens |
-| `/finot` | Finot Technologies: the company and how my work connects to it |
-| `/about` | The quiet room (photo, story, principles) and the Archive, an interactive record of the journey |
-| `/contact` | Email, CV, LinkedIn, GitHub |
+| `/finot` | Navy wool stitched in gold: the company and how my work connects to it |
+| `/about` | The person, then the Archive as a swatch book with hang tags |
+| `/contact` | A woven garment label: "Made in Bahir Dar" |
 
-The 3D scene loads lazily after the page, pauses when off-screen, and falls back to a static drawing without WebGL. Motion is opt-in and respects reduced-motion settings. Navigation is a floating Index (it inverts over any background).
+Motion is opt-in and respects reduced-motion settings; without motion the thread is drawn at rest and every notch still works as a link.
 
 All routes are statically generated, so they work when opened directly on Vercel. Navigation, footer and scroll reveals live in `src/app/layout.tsx`.
 
@@ -29,7 +31,7 @@ All copy lives in [`src/content/site.ts`](src/content/site.ts): page titles and 
 
 ## Tech
 
-Next.js (App Router) · React · TypeScript · Tailwind CSS · Three.js (lazy-loaded) · Lucide icons.
+Next.js (App Router) · React · TypeScript · Tailwind CSS · Canvas 2D · Lucide icons. No 3D library.
 
 SEO: a unique title, description, canonical URL and Open Graph tags per page (`src/lib/seo.ts`); per-page structured data plus breadcrumbs; a generated share image (`src/app/opengraph-image.tsx`); JSON-LD `Person`, `WebSite` and `ProfilePage`; `sitemap.xml`; a `robots.txt` that allows Googlebot, Bingbot and AI search crawlers (OAI-SearchBot, ChatGPT-User, PerplexityBot); and `llms.txt`. Content is in the static HTML, and scroll reveals only hide content when JavaScript is running.
 

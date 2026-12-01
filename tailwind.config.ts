@@ -13,6 +13,7 @@ export default {
         accent: "rgb(var(--accent) / <alpha-value>)",
         forest: "rgb(var(--forest) / <alpha-value>)",
         navy: "rgb(var(--navy) / <alpha-value>)",
+        kraft: "#ece0c6",
       },
       fontFamily: {
         serif: ["var(--font-serif)", "Georgia", "serif"],
