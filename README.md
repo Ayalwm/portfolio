@@ -8,17 +8,18 @@ An editorial, multi-page site: warm ivory paper, Instrument Serif display type w
 
 ## Pages
 
-| Route | What's there |
+| Route | Room |
 | --- | --- |
-| `/` | Name, three-line headline, one line about me, a "Now" line, the project list (hover shows real screenshots) |
-| `/work` | The project list with details; Storewise and the cafeteria system open in place |
-| `/work/tailors` | Tap-through phone with real app screens and three short notes |
-| `/work/finot-verify` | In development: one line and a concept diagram |
-| `/experiments` | Smaller builds with code and demos |
-| `/about` | Photo, three short paragraphs, a timeline, full CV download |
-| `/contact` | Email, LinkedIn, GitHub, CV |
+| `/` | Entrance: a Three.js lattice in a dark space, the name, and an interactive map of the work |
+| `/work` | Workshop: each project as its own installation (Tailors desk, Verify receipt scan, Storewise error path) |
+| `/work/tailors` | Tailors: a tailoring workspace that reveals real app screens, and the engineering decisions by layer |
+| `/work/finot-verify` | Finot Verify, in development: the concept, in its own dark green and gold |
+| `/experiments` | Laboratory: a live canvas sketch and draggable experiment specimens |
+| `/finot` | Finot Technologies: the company and how my work connects to it |
+| `/about` | The quiet room (photo, story, principles) and the Archive, an interactive record of the journey |
+| `/contact` | Email, CV, LinkedIn, GitHub |
 
-Show, don't tell: the whole site is about 800 words. Details live in the CV.
+The 3D scene loads lazily after the page, pauses when off-screen, and falls back to a static drawing without WebGL. Motion is opt-in and respects reduced-motion settings. Navigation is a floating Index (it inverts over any background).
 
 All routes are statically generated, so they work when opened directly on Vercel. Navigation, footer and scroll reveals live in `src/app/layout.tsx`.
 
@@ -28,7 +29,7 @@ All copy lives in [`src/content/site.ts`](src/content/site.ts): page titles and 
 
 ## Tech
 
-Next.js (App Router) · React · TypeScript · Tailwind CSS · Lucide icons. No other runtime dependencies.
+Next.js (App Router) · React · TypeScript · Tailwind CSS · Three.js (lazy-loaded) · Lucide icons.
 
 SEO: a unique title, description, canonical URL and Open Graph tags per page (`src/lib/seo.ts`); per-page structured data plus breadcrumbs; a generated share image (`src/app/opengraph-image.tsx`); JSON-LD `Person`, `WebSite` and `ProfilePage`; `sitemap.xml`; a `robots.txt` that allows Googlebot, Bingbot and AI search crawlers (OAI-SearchBot, ChatGPT-User, PerplexityBot); and `llms.txt`. Content is in the static HTML, and scroll reveals only hide content when JavaScript is running.
 

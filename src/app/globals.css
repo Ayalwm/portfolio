@@ -122,7 +122,30 @@ body {
 }
 
 
+/* Opening: a mark that falls down the "enter" line */
+.scroll-cue { animation: cue 2.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes cue {
+  0% { transform: translateY(-100%); }
+  100% { transform: translateY(300%); }
+}
+
+/* Storewise installation: an error travels to the team channel */
+.err-travel { animation: travel 3.2s cubic-bezier(0.65, 0, 0.35, 1) infinite; }
+@keyframes travel {
+  0% { left: 0%; opacity: 0; }
+  10% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { left: 100%; opacity: 0; }
+}
+
+.motion .record-in { animation: record 0.6s cubic-bezier(0.16, 1, 0.3, 1) both; }
+@keyframes record {
+  from { opacity: 0; transform: translateY(14px) rotate(-0.6deg); }
+  to { opacity: 1; transform: none; }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .scroll-cue, .err-travel { animation: none; }
   html { scroll-behavior: auto; }
   .pulse-dot::after { animation: none; }
   *, *::before, *::after { transition-duration: 0.01ms !important; }

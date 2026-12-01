@@ -410,6 +410,12 @@ export const pages = {
     description:
       "Experiments by Ayalnesh Worku Belete: prototypes, learning projects and practice in FastAPI, NestJS, Django, React, Vue and Python, with code and live demos.",
   },
+  finot: {
+    path: "/finot",
+    title: "Finot Technologies",
+    description:
+      "Finot Technologies, the software company Ayalnesh Worku Belete co-founded in Bahir Dar, Ethiopia: websites, mobile applications and business software designed around real needs.",
+  },
   about: {
     path: "/about",
     title: "About",
@@ -730,3 +736,80 @@ export const aboutShort = {
     { years: "2021 — 26", what: "Bahir Dar University", role: "B.Sc. Software Engineering · 3.92" },
   ],
 };
+
+/* ------------------------------------------------------------------ */
+/* v5: The digital universe — destinations, archive, system map       */
+/* ------------------------------------------------------------------ */
+
+export const statement = "I turn complex problems into working software.";
+
+export const destinations = [
+  { n: "01", name: "Workshop", href: "/work", note: "Products & work", swatch: "#173a2b" },
+  { n: "02", name: "Archive", href: "/about#archive", note: "The journey so far", swatch: "#c2410c" },
+  { n: "03", name: "Laboratory", href: "/experiments", note: "Experiments", swatch: "#1d1c1a" },
+  { n: "04", name: "Finot", href: "/finot", note: "The company", swatch: "#061e3f" },
+  { n: "05", name: "About", href: "/about", note: "The person", swatch: "#ebe4d6" },
+  { n: "06", name: "Contact", href: "/contact", note: "Say hello", swatch: "#e0a54a" },
+];
+
+export type ArchiveStage = { year: string; month?: string; title: string; where: string; text: string; kind: "study" | "work" | "build" | "company" };
+
+// Every entry comes from the CV or the project repositories.
+export const archive: ArchiveStage[] = [
+  { year: "2021", title: "Software Engineering begins", where: "Bahir Dar University", text: "A five-year B.Sc. programme, taught in English.", kind: "study" },
+  { year: "2024", title: "First system in real use", where: "Staff cafeteria, BDU", text: "An order system built with two classmates replaces paper orders. It later moves to the library cafeteria.", kind: "build" },
+  { year: "2024", month: "Oct", title: "Remote, with a team in India", where: "Simtrak Solutions · Storewise", text: "Part-time internship on a React/Next.js and FastAPI product. Error reporting into Mattermost.", kind: "work" },
+  { year: "2025", month: "Jul", title: "Payments, verified", where: "Bekur Technologies", text: "Payment verification for CBE, BOA and Telebirr, and mobile screens from Figma.", kind: "work" },
+  { year: "2026", month: "Jun", title: "Graduated", where: "Bahir Dar University", text: "B.Sc. Software Engineering, CGPA 3.92 / 4.00.", kind: "study" },
+  { year: "2026", month: "Aug", title: "Finot Technologies", where: "Bahir Dar", text: "Co-founded with the same two classmates from the cafeteria project.", kind: "company" },
+  { year: "2026", month: "Oct", title: "Tailors ships", where: "Google Play", text: "A shop app for tailors, built alongside a working shop and released on Android.", kind: "build" },
+  { year: "2026", month: "Nov", title: "Finot Verify, in progress", where: "Finot Technologies", text: "Checking payments against the bank's own receipt. Still being built.", kind: "build" },
+];
+
+export type SystemNode = { id: string; label: string; parent?: string; text: string; href?: string; cta?: string };
+
+export const systemMap: SystemNode[] = [
+  { id: "ayal", label: "Ayal", text: "Software engineer and product builder in Bahir Dar.", href: "/about", cta: "About" },
+  { id: "eng", label: "Software engineering", parent: "ayal", text: "Full-stack web and Flutter: React, Next.js, NestJS, FastAPI, PostgreSQL.", href: "/about#archive", cta: "Archive" },
+  { id: "product", label: "Product development", parent: "ayal", text: "From the first conversation with a shop to a release on Google Play.", href: "/work", cta: "Workshop" },
+  { id: "tailors", label: "Tailors", parent: "product", text: "Offline-first shop app for tailors. Released on Google Play.", href: "/work/tailors", cta: "Open Tailors" },
+  { id: "verify", label: "Finot Verify", parent: "product", text: "Checks payments against the bank's own receipt. In development.", href: "/work/finot-verify", cta: "Open Finot Verify" },
+  { id: "finot", label: "Finot Technologies", parent: "ayal", text: "The company I co-founded with two classmates, in 2026.", href: "/finot", cta: "Visit Finot" },
+  { id: "lab", label: "Experiments", parent: "ayal", text: "Prototypes, learning projects and practice.", href: "/experiments", cta: "Laboratory" },
+  { id: "pro", label: "Professional experience", parent: "ayal", text: "Simtrak Solutions (remote, India) and Bekur Technologies (Bahir Dar).", href: "/about#archive", cta: "Archive" },
+];
+
+/* Tailors workspace: each hotspot reveals a real screen + what it does */
+export const workspace = [
+  { id: "measure", label: "Measurement sheet", screen: "/work/tailors-measurements.webp", capability: "Measurements per garment, in centimetres or inches, saved with the customer." },
+  { id: "orders", label: "Order records", screen: "/work/tailors-orders.webp", capability: "Orders by stage, from waiting to delivered, including group orders for weddings and families." },
+  { id: "progress", label: "Sewing progress", screen: "/work/tailors-order-detail.webp", capability: "Assign a tailor, follow progress, and see what's paid and what's owed on each order." },
+  { id: "money", label: "Payments & shop finances", screen: "/work/tailors-home.webp", capability: "Deposits and payments in cash, telebirr or CBE; ready-made sales and daily totals on the home screen." },
+  { id: "staff", label: "Staff", screen: "/work/tailors-staff.webp", capability: "Owner, sales and tailors each sign in with their own PIN and see only what they need." },
+  { id: "language", label: "Amharic", screen: "/work/tailors-order-amharic.webp", capability: "The whole app switches between Amharic and English." },
+];
+
+export const engineering = [
+  { id: "tenancy", title: "Multi-tenant", text: "Every shop is its own organization in PostgreSQL. The NestJS API scopes each request to one shop, and isolation is checked by test scripts." },
+  { id: "offline", title: "Offline-first", text: "Orders and payments save on the phone first. A local queue sends them when the connection returns; local records use temporary IDs that map to server IDs on sync." },
+  { id: "idempotency", title: "Idempotency", text: "Payments, expenses and stock changes are idempotent, so a request replayed after a dropped connection is never recorded twice." },
+  { id: "roles", title: "Roles & auth", text: "Phone and PIN sign-in, JWT, role guards. PINs live in Android Keystore-backed storage and are bcrypt-hashed on the server, with lockout and throttling." },
+  { id: "pilot", title: "Real feedback", text: "Built alongside a working tailoring shop. During the pilot we added a tailor role, removed a manager role and simplified the screens before release." },
+];
+
+export const finotPage = {
+  line: "Websites, mobile applications and business software designed around real needs.",
+  how: "Three classmates who first shipped software together at university, on the cafeteria order system that's still in use.",
+  me: "I build across the stack: the Flutter apps, the NestJS APIs and the PostgreSQL data, and the product decisions around them.",
+  outputs: [
+    { name: "Tailors", note: "Released", href: "/work/tailors" },
+    { name: "Finot Verify", note: "In development", href: "/work/finot-verify" },
+    { name: "Client work", note: "Websites & business software", href: "https://finot.tech" },
+  ],
+};
+
+export const philosophy = [
+  "Working software and software that fits the room are not the same thing.",
+  "Build the one loop that matters first.",
+  "Offline is the normal case, not the edge case.",
+];
