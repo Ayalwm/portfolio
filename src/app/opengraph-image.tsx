@@ -1,10 +1,13 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Ayalnesh Worku Belete — Software engineer. Product builder. Always exploring.";
+export const alt = "Ayalnesh Worku Belete — software engineer. I turn ideas into things that work.";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
+// Pattern paper, the name, and the red thread: the site's signature.
 export default function OpengraphImage() {
+  const grid =
+    "linear-gradient(rgba(23,22,20,0.07) 1px, transparent 1px), linear-gradient(90deg, rgba(23,22,20,0.07) 1px, transparent 1px)";
   return new ImageResponse(
     (
       <div
@@ -14,26 +17,26 @@ export default function OpengraphImage() {
           display: "flex",
           flexDirection: "column",
           justifyContent: "space-between",
-          background: "#f3eee4",
+          background: "#ece0c6",
+          backgroundImage: grid,
+          backgroundSize: "60px 60px",
           color: "#171614",
-          padding: "64px 72px",
+          padding: "56px 72px",
           fontFamily: "serif",
+          position: "relative",
         }}
       >
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, letterSpacing: 4, color: "#6b645a" }}>
-          <span>AYALNESH WORKU BELETE</span>
-          <span>BAHIR DAR, ET</span>
+        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 20, letterSpacing: 4, color: "rgba(23,22,20,0.6)" }}>
+          <span>PIECE 01 · AYAL · CUT ONE</span>
+          <span style={{ color: "#b3361a" }}>BAHIR DAR, ETHIOPIA</span>
         </div>
-        <div style={{ display: "flex", flexDirection: "column", fontSize: 96, lineHeight: 0.95, letterSpacing: -2 }}>
-          <span>SOFTWARE ENGINEER.</span>
-          <span style={{ fontStyle: "italic", paddingLeft: 120 }}>PRODUCT BUILDER.</span>
-          <span style={{ display: "flex" }}>
-            ALWAYS EXPLORING<span style={{ color: "#c2410c" }}>.</span>
-          </span>
+        <div style={{ display: "flex", flexDirection: "column", fontSize: 124, lineHeight: 0.9, letterSpacing: -2 }}>
+          <span>AYALNESH</span>
+          <span style={{ fontStyle: "italic" }}>WORKU BELETE</span>
         </div>
-        <div style={{ display: "flex", justifyContent: "space-between", fontSize: 22, color: "#6b645a", borderTop: "1px solid #171614", paddingTop: 20 }}>
-          <span>Co-founder, Finot Technologies</span>
-          <span>portfolio-ayal.vercel.app</span>
+        <div style={{ display: "flex", alignItems: "center", gap: 24 }}>
+          <div style={{ width: 160, height: 3, background: "#b3361a" }} />
+          <span style={{ fontSize: 36, fontStyle: "italic" }}>I turn ideas into things that work.</span>
         </div>
       </div>
     ),

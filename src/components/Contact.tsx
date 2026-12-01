@@ -28,8 +28,7 @@ export default function Contact() {
       <div aria-hidden className="pointer-events-none absolute inset-0 opacity-40" style={{ backgroundImage: "repeating-linear-gradient(45deg, rgba(255,255,255,0.03) 0 2px, transparent 2px 5px)" }} />
       <div className="relative mx-auto grid min-h-[100svh] max-w-frame grid-cols-1 items-center gap-14 px-5 pb-16 pt-32 md:px-10 lg:grid-cols-12 lg:gap-6">
         <div className="lg:col-span-6">
-          <p className="fade-in font-mono text-[10px] uppercase tracking-[0.2em] text-[#efe6d2]/50">06 · Contact</p>
-          <h1 id="contact-title" className="line-mask mt-6 font-serif text-[clamp(3rem,8vw,7.5rem)] uppercase leading-[0.86] tracking-[-0.02em]">
+                    <h1 id="contact-title" className="line-mask mt-6 font-serif text-[clamp(3rem,8vw,7.5rem)] uppercase leading-[0.86] tracking-[-0.02em]">
             <span>
               Have something
               <br />
@@ -52,7 +51,7 @@ export default function Contact() {
             <div className="relative text-center">
               <p className="font-mono text-[10px] uppercase tracking-[0.3em]">Made in Bahir Dar, Ethiopia</p>
               <p className="mt-3 font-serif text-3xl leading-none md:text-4xl">{site.name}</p>
-              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#171614]/60">Software engineer · product builder</p>
+              <p className="mt-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#171614]/60">Size: full-stack · Fit: made to measure</p>
               <div className="mt-5 flex justify-center text-[#171614]/80">
                 <CareSymbols />
               </div>

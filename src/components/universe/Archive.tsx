@@ -96,7 +96,7 @@ export default function Archive() {
             role="tabpanel"
             aria-live="polite"
             key={s.title}
-            className="record-in relative bg-[#f6efe0] p-6 pl-14 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.4)] md:col-span-7 md:p-10 md:pl-20"
+            className="record-in relative bg-[#f6efe0] p-6 pl-14 shadow-[0_30px_60px_-30px_rgba(0,0,0,0.4)] md:col-span-8 md:p-10 md:pl-20"
             style={{ clipPath: "polygon(2.25rem 0, 100% 0, 100% 100%, 2.25rem 100%, 0 50%)" }}
           >
             <span aria-hidden className="absolute left-5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 rounded-full border-2 border-ink/60 bg-[#e7dcc4] md:left-7" />
@@ -122,19 +122,6 @@ export default function Archive() {
             </div>
           </article>
 
-          <ol className="md:col-span-4 md:col-start-9" aria-label="All entries">
-            {archive.map((a, idx) => (
-              <li key={a.title}>
-                <button type="button" onClick={() => setI(idx)} className={`grid w-full grid-cols-[4.5rem_1fr] gap-3 border-t border-ink/20 py-2.5 text-left text-sm transition-colors ${idx === i ? "text-ink" : "text-ink/60 hover:text-ink"}`}>
-                  <span className="font-mono text-[11px]">
-                    {a.month ? `${a.month} ` : ""}
-                    {a.year}
-                  </span>
-                  <span className={idx === i ? "font-medium" : ""}>{a.title}</span>
-                </button>
-              </li>
-            ))}
-          </ol>
         </div>
       </div>
     </section>

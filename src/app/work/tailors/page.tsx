@@ -3,6 +3,7 @@ import { ArrowLeft, ArrowUpRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import NextLink from "@/components/NextLink";
 import Engineering from "@/components/universe/Engineering";
+import { ProblemAndUsers, TheLoop, TradeoffsAndLessons } from "@/components/universe/TailorsStory";
 import TailorsWorkspace from "@/components/universe/TailorsWorkspace";
 import { pages, tailorsShort } from "@/content/site";
 import { absoluteUrl, breadcrumbs, pageMetadata, personRef } from "@/lib/seo";
@@ -65,8 +66,11 @@ export default function TailorsPage() {
         </div>
       </header>
 
+      <ProblemAndUsers />
+      <TheLoop />
       <TailorsWorkspace />
       <Engineering />
+      <TradeoffsAndLessons />
 
       <NextLink next={{ href: "/work/finot-verify", title: "Finot Verify" }} />
     </>

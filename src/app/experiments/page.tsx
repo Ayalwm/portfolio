@@ -31,8 +31,7 @@ export default function LaboratoryPage() {
           <FieldSketch />
         </div>
         <div className="pointer-events-none relative mx-auto flex min-h-[78svh] max-w-frame flex-col justify-end px-5 pb-14 pt-32 md:px-10 md:pb-20">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#efe6d2]/50">03 · Laboratory</p>
-          <h1 className="line-mask mt-4 font-serif text-[clamp(3.75rem,13vw,12rem)] uppercase leading-[0.82] tracking-[-0.03em]">
+                    <h1 className="line-mask mt-4 font-serif text-[clamp(3.75rem,13vw,12rem)] uppercase leading-[0.82] tracking-[-0.03em]">
             <span>
               Lab<span className="italic text-accent">o</span>ratory
             </span>

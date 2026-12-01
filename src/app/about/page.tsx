@@ -23,8 +23,7 @@ export default function AboutPage() {
       {/* The quiet room */}
       <section aria-labelledby="about-title" className="bg-ivory text-ink">
         <div className="mx-auto max-w-frame px-5 pb-24 pt-32 md:px-10 md:pb-32 md:pt-44">
-          <p className="fade-in font-mono text-[10px] uppercase tracking-[0.2em] text-muted">05 · About</p>
-          <h1 id="about-title" className="fade-in mt-6 max-w-[16ch] font-serif text-[clamp(2.6rem,6vw,5.75rem)] leading-[0.98] tracking-[-0.02em]" style={{ ["--delay" as string]: "100ms" }}>
+                    <h1 id="about-title" className="fade-in mt-6 max-w-[16ch] font-serif text-[clamp(2.6rem,6vw,5.75rem)] leading-[0.98] tracking-[-0.02em]" style={{ ["--delay" as string]: "100ms" }}>
             Ayalnesh Worku Belete<span className="text-accent">.</span>
           </h1>
 
@@ -55,7 +54,7 @@ export default function AboutPage() {
 
               <div className="fade-in mt-14" style={{ ["--delay" as string]: "440ms" }}>
                 <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Curious about</p>
-                <p className="mt-4 text-lg leading-relaxed">{curiosities.map((c) => c.topic).join(" · ")}</p>
+                <p className="mt-4 text-lg leading-relaxed">{curiosities.join(" · ")}</p>
               </div>
 
               <a

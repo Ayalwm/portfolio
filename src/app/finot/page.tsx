@@ -36,7 +36,7 @@ export default function FinotPage() {
         <div className="relative mx-auto max-w-frame px-5 pb-24 pt-32 md:px-10 md:pb-32 md:pt-44">
           <div className="grid grid-cols-1 gap-14 lg:grid-cols-12 lg:gap-6">
             <div className="lg:col-span-7">
-              <p className="fade-in font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">04 · The company · Since August 2026</p>
+              <p className="fade-in font-mono text-[10px] uppercase tracking-[0.2em] text-white/50">The company · Since August 2026</p>
               <h1 className="line-mask mt-6 font-serif text-[clamp(4rem,12vw,10rem)] leading-[0.82] tracking-[-0.03em]">
                 <span>Finot</span>
               </h1>

@@ -10,7 +10,7 @@ export default function Footer() {
           <Link href="/" className="font-serif text-4xl leading-none">
             {site.name}
           </Link>
-          <p className="mt-3 text-sm text-[#efe6d2]/60">Software engineer &amp; product builder · Bahir Dar, Ethiopia</p>
+          <p className="mt-3 text-sm text-[#efe6d2]/60">Bahir Dar, Ethiopia</p>
         </div>
         <nav aria-label="Footer" className="md:col-span-6 md:col-start-7">
           <ul className="grid grid-cols-2 gap-x-6 gap-y-2 text-sm sm:grid-cols-3">

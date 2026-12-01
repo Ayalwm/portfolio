@@ -3,12 +3,11 @@ import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import { StorewiseInstallation, TailorsInstallation, VerifyInstallation } from "@/components/universe/Installations";
-import { pages, workList } from "@/content/site";
+import { pages, workList, workshop } from "@/content/site";
 import { absoluteUrl, breadcrumbs, pageMetadata, personRef } from "@/lib/seo";
 
 export const metadata = pageMetadata("work");
 
-const cafeteria = workList.find((w) => w.id === "cafeteria")!;
 
 export default function WorkPage() {
   return (
@@ -23,7 +22,7 @@ export default function WorkPage() {
             author: personRef,
             mainEntity: {
               "@type": "ItemList",
-              itemListElement: workList.map((w, i) => ({ "@type": "ListItem", position: i + 1, name: w.name, url: absoluteUrl(w.href ?? `/work#${w.id}`) })),
+              itemListElement: workList.map((w, i) => ({ "@type": "ListItem", position: i + 1, name: w.name, url: absoluteUrl(w.href) })),
             },
           },
           breadcrumbs([
@@ -37,7 +36,7 @@ export default function WorkPage() {
         <div aria-hidden className="pattern-grid pointer-events-none absolute inset-0" />
         <div className="relative mx-auto flex max-w-frame flex-col gap-6 px-5 pb-16 pt-32 md:flex-row md:items-end md:justify-between md:px-10 md:pb-20 md:pt-44">
           <p className="absolute left-5 top-24 font-mono text-[10px] uppercase tracking-[0.22em] text-ink/60 md:left-10 md:top-28">
-            Piece 02 · the cutting table · <span className="text-[#b3361a]">four pieces</span>
+            The cutting table · <span className="text-[#b3361a]">four pieces</span>
           </p>
           <h1 className="line-mask font-serif text-[clamp(4rem,13vw,12rem)] uppercase leading-[0.82] tracking-[-0.03em]">
             <span>
@@ -45,7 +44,7 @@ export default function WorkPage() {
             </span>
           </h1>
           <p className="fade-in max-w-xs text-lg leading-snug text-muted" style={{ ["--delay" as string]: "300ms" }}>
-            Things I&apos;ve built for real use. Each one is set up as its own room.
+            From a university cafeteria in 2024 to Google Play in 2026. Each piece gets its own room.
           </p>
         </div>
       </header>
@@ -57,13 +56,13 @@ export default function WorkPage() {
       <section id="cafeteria" aria-labelledby="i-more" className="border-t border-ink bg-ivory">
         <div className="mx-auto grid max-w-frame grid-cols-1 gap-12 px-5 py-20 md:grid-cols-12 md:gap-6 md:px-10 md:py-28">
           <h2 id="i-more" className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted md:col-span-3">
-            04 · Where it started
+            Where it started
           </h2>
           <div className="reveal md:col-span-4">
-            <p className="font-serif text-5xl leading-[0.95]">{cafeteria.name}</p>
-            <p className="mt-5 text-lg leading-snug">{cafeteria.details?.text}</p>
+            <p className="font-serif text-5xl leading-[0.95]">Cafeteria Order System</p>
+            <p className="mt-5 text-lg leading-snug">{workshop.cafeteria.summary}</p>
             <p className="mt-5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-              {cafeteria.role} · {cafeteria.stack} · {cafeteria.year}
+              {workshop.cafeteria.meta}
             </p>
           </div>
           <div className="reveal md:col-span-4 md:col-start-9" style={{ ["--delay" as string]: "120ms" }}>

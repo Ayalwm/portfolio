@@ -29,6 +29,13 @@ export default function Nav() {
   useEffect(() => setOpen(false), [pathname]);
 
   useEffect(() => {
+    // While the Index is open, everything behind it is inert (no focus, no clicks).
+    for (const id of ["main"]) {
+      const el = document.getElementById(id);
+      if (el) el.inert = open;
+    }
+    const footer = document.querySelector("footer");
+    if (footer) footer.inert = open;
     document.body.style.overflow = open ? "hidden" : "";
     if (open) setTimeout(() => firstLink.current?.focus(), 50);
     const onKey = (e: KeyboardEvent) => {

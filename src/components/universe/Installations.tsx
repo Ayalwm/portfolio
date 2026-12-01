@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
+import { workshop } from "@/content/site";
 import { Garment, MeasurementSheet, TapeMeasure } from "./Craft";
 
 function Cta({ href, children, light = false }: { href: string; children: React.ReactNode; light?: boolean }) {
@@ -23,14 +24,18 @@ export function TailorsInstallation() {
     <section aria-labelledby="i-tailors" className="group relative overflow-hidden bg-forest text-[#efe6d2]">
       <div className="mx-auto grid max-w-frame grid-cols-1 items-center gap-14 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-12 lg:gap-6">
         <div className="reveal lg:col-span-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#efe6d2]/60">01 · Flagship · Released</p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-[#efe6d2]/60">Flagship · On Google Play</p>
           <h2 id="i-tailors" className="mt-6 font-serif text-[clamp(4rem,10vw,8.5rem)] leading-[0.82] tracking-[-0.03em]">
             Tailors
           </h2>
-          <p className="mt-6 max-w-md text-xl leading-snug">
-            Orders, measurements, sewing progress, payments and staff for tailoring shops. Offline-first, multi-tenant, in Amharic and English.
-          </p>
-          <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-[#efe6d2]/60">Flutter · NestJS · PostgreSQL · Google Play</p>
+          <p className="mt-6 max-w-md text-xl leading-snug">{workshop.tailors.summary}</p>
+          <ul className="mt-6 flex flex-wrap gap-2" aria-label="Engineering in Tailors">
+            {workshop.tailors.capabilities.map((c) => (
+              <li key={c} className="border border-[#efe6d2]/30 px-2.5 py-1 font-mono text-[10px] uppercase tracking-[0.16em] text-[#efe6d2]/80">
+                {c}
+              </li>
+            ))}
+          </ul>
           <div className="mt-8">
             <Cta href="/work/tailors" light>
               Enter the workshop
@@ -82,20 +87,20 @@ export function VerifyInstallation() {
             <p className="text-center text-[10px] uppercase tracking-[0.2em] text-ink/50">Checked against the bank&apos;s own page</p>
             <p className="mt-2 text-center text-[8px] uppercase tracking-[0.2em] text-ink/40">Illustration</p>
             {/* scan line */}
-            <span className="absolute inset-x-0 top-0 h-px bg-[#e0a54a] shadow-[0_0_18px_4px_rgba(224,165,74,0.55)] transition-[top] duration-[1600ms] ease-in-out group-hover:top-full" />
+            <span className="scan-line absolute inset-x-0 top-0 h-px bg-[#e0a54a] shadow-[0_0_14px_3px_rgba(224,165,74,0.45)]" />
             <Image src="/work/finot-mark.webp" alt="" width={120} height={120} className="absolute -right-8 -top-8 w-16 rotate-6 rounded-[22%] shadow-xl" />
           </div>
         </div>
         <div className="reveal order-1 lg:order-2 lg:col-span-5 lg:col-start-8">
           <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.2em] text-[#e0a54a]">
             <span className="pulse-dot relative h-1.5 w-1.5 rounded-full bg-[#e0a54a]" aria-hidden />
-            02 · In development · not launched
+            In development · not launched
           </p>
           <h2 id="i-verify" className="mt-6 font-serif text-[clamp(3.5rem,8vw,7rem)] leading-[0.85] tracking-[-0.03em]">
             Finot Verify
           </h2>
-          <p className="mt-6 max-w-md text-xl leading-snug">Checks an Ethiopian bank or wallet payment against the bank&apos;s own receipt, before the goods leave the shop.</p>
-          <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-[#efe6d2]/60">Flutter · FastAPI · Hover the receipt</p>
+          <p className="mt-6 max-w-md text-xl leading-snug">{workshop.verify.summary}</p>
+          <p className="mt-6 font-mono text-[10px] uppercase tracking-[0.18em] text-[#efe6d2]/60">Flutter · FastAPI</p>
           <div className="mt-8">
             <Cta href="/work/finot-verify" light>
               See the concept
@@ -113,13 +118,11 @@ export function StorewiseInstallation() {
     <section aria-labelledby="i-storewise" id="storewise" className="relative bg-ivory text-ink">
       <div className="mx-auto grid max-w-frame grid-cols-1 items-center gap-14 px-5 py-24 md:px-10 md:py-32 lg:grid-cols-12 lg:gap-6">
         <div className="reveal lg:col-span-5">
-          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">03 · Simtrak Solutions · Oct 2024 — Nov 2025</p>
+          <p className="font-mono text-[10px] uppercase tracking-[0.2em] text-muted">Simtrak Solutions · Oct 2024 — Nov 2025</p>
           <h2 id="i-storewise" className="mt-6 font-serif text-[clamp(3.5rem,8vw,7rem)] leading-[0.85] tracking-[-0.03em]">
             Storewise
           </h2>
-          <p className="mt-6 max-w-md text-xl leading-snug">
-            A remote, part-time internship with Simtrak&apos;s team in India on their B2B platform. I built error reporting across the React/Next.js and FastAPI code, plus features, API work and fixes.
-          </p>
+          <p className="mt-6 max-w-md text-xl leading-snug">{workshop.storewise.summary}</p>
           <a href="https://storewise.in/" target="_blank" rel="noopener noreferrer" className="link-draw mt-8 inline-flex items-center gap-1.5 pb-0.5 text-sm">
             storewise.in <ArrowUpRight size={14} strokeWidth={1.5} />
           </a>

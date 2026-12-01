@@ -3,8 +3,8 @@ import { ArrowUpRight, Download } from "lucide-react";
 import { experiments, glance, site, workList } from "@/content/site";
 
 const pieces = [
-  ...workList.map((w) => ({ name: w.name, what: w.line, status: w.status, cut: w.stack, href: w.href ?? `/work#${w.id}` })),
-  { name: "Laboratory", what: `${experiments.length} experiments: prototypes, learning, practice.`, status: "Ongoing", cut: "Python · NestJS · React · Vue", href: "/experiments" },
+  ...workList.map((w) => ({ name: w.name, what: w.cut, status: w.status, cut: w.stack, href: w.href })),
+  { name: "Laboratory", what: `${experiments.length} smaller builds, with code or demos.`, status: "Ongoing", cut: "Python · NestJS · React · Vue", href: "/experiments" },
 ];
 
 /** The project index as a pattern's cutting list, then the envelope back: facts at a glance. */

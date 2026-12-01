@@ -3,7 +3,7 @@ import { useState } from "react";
 import { engineering } from "@/content/site";
 
 const layers = [
-  { name: "Flutter app", note: "Owner · sales · tailor", highlight: ["offline", "roles", "pilot"] },
+  { name: "Flutter app", note: "Owner · sales · tailor", highlight: ["offline", "roles"] },
   { name: "Local queue", note: "Temporary IDs · retries", highlight: ["offline", "idempotency"] },
   { name: "NestJS API", note: "JWT · role guards · rate limits", highlight: ["roles", "idempotency", "tenancy"] },
   { name: "PostgreSQL", note: "One organization per shop", highlight: ["tenancy"] },
@@ -11,7 +11,7 @@ const layers = [
 
 /** The engineering behind Tailors: pick a decision, see where it lives. */
 export default function Engineering() {
-  const [active, setActive] = useState(engineering[1].id);
+  const [active, setActive] = useState("offline");
   const item = engineering.find((e) => e.id === active)!;
 
   return (
@@ -20,7 +20,7 @@ export default function Engineering() {
         <h2 id="eng-title" className="font-serif text-[clamp(2.5rem,6vw,5rem)] leading-[0.9] tracking-[-0.02em]">
           Under the floor
         </h2>
-        <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[#efe6d2]/50">The engineering decisions</p>
+        <p className="mt-4 font-mono text-[10px] uppercase tracking-[0.2em] text-[#efe6d2]/50">Pick a decision to see where it lives</p>
 
         <div className="mt-14 grid grid-cols-1 gap-12 lg:grid-cols-12 lg:gap-6">
           <div role="tablist" aria-label="Engineering decisions" className="flex flex-wrap gap-2 lg:col-span-3 lg:flex-col lg:gap-0">
