@@ -63,7 +63,7 @@ export function StoryEntry({ project, flip }: { project: StoryProject; flip: boo
         {project.story.map((s, i) => (
           <section key={s.label} className="reveal border-t border-line pt-4" style={{ ["--delay" as string]: `${i * 80}ms` }}>
             <h4 className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{s.label}</h4>
-            <p className="mt-3 text-[15px] leading-relaxed">{s.text}</p>
+            <p className="mt-3 text-base leading-relaxed">{s.text}</p>
           </section>
         ))}
       </div>

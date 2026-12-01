@@ -2,7 +2,6 @@ import ContactCta from "@/components/ContactCta";
 import Hero from "@/components/Hero";
 import AboutPreview from "@/components/home/AboutPreview";
 import Featured from "@/components/home/Featured";
-import HomeIntro from "@/components/home/HomeIntro";
 import JsonLd from "@/components/JsonLd";
 import { site } from "@/content/site";
 import { pageMetadata, personRef } from "@/lib/seo";
@@ -23,7 +22,6 @@ export default function Home() {
         }}
       />
       <Hero />
-      <HomeIntro />
       <Featured />
       <AboutPreview />
       <ContactCta />

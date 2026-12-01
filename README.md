@@ -4,18 +4,18 @@ The personal website of **Ayalnesh Worku Belete (Ayal)**: software engineer, pro
 
 **Live:** https://portfolio-ayal.vercel.app/
 
-An editorial, multi-page site: warm ivory paper, Instrument Serif display type with Geist for text, a 12-column grid, and quiet motion that switches off for people who prefer reduced motion.
+An editorial, multi-page site: warm ivory paper, Instrument Serif display type with Geist for text, a 12-column grid, and quiet entrance motion. Motion is opt-in: content is visible by default, and animations only run when the page is on screen and the visitor hasn't asked for reduced motion.
 
 ## Pages
 
 | Route | What's there |
 | --- | --- |
-| `/` | Hero, short introduction, three featured projects, About preview, contact call to action |
-| `/work` | Directory of all projects, plus full stories for Finot Technologies, Storewise and the Cafeteria Order System |
+| `/` | Hero with a short status block, three featured projects, an About preview with photo, contact call to action |
+| `/work` | Directory of all projects, plus full stories for Storewise and the Cafeteria Order System |
 | `/work/tailors` | Tailors case study: screens, workflow, architecture, sync and idempotency, auth, stack, pilot changes, lessons |
 | `/work/finot-verify` | Finot Verify, clearly marked as in development |
 | `/experiments` | Smaller builds: prototypes, learning projects and practice, with code and demos |
-| `/about` | Story, education, experience, toolkit, curiosities |
+| `/about` | Photo and story, education and training, Finot Technologies (the company), experience, toolkit, curiosities |
 | `/contact` | Email, LinkedIn, GitHub, CV download |
 
 All routes are statically generated, so they work when opened directly on Vercel. Navigation, footer and scroll reveals live in `src/app/layout.tsx`.

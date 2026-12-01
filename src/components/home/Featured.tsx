@@ -12,9 +12,9 @@ export default function Featured() {
       <div className="mx-auto max-w-frame px-5 py-24 md:px-10 md:py-32">
         <div className="reveal mb-14 flex flex-wrap items-end justify-between gap-6 md:mb-20">
           <div>
-            <SectionLabel index="02">Featured work</SectionLabel>
+            <SectionLabel>Work</SectionLabel>
             <h2 id="featured-title" className="mt-6 font-serif text-[clamp(2.75rem,6vw,5.5rem)] leading-[0.92] tracking-[-0.02em]">
-              Built <em className="text-accent">for real use</em>.
+              Selected work.
             </h2>
           </div>
           <Link href="/work" className="group inline-flex items-center gap-2 text-sm font-medium">
@@ -23,10 +23,10 @@ export default function Featured() {
           </Link>
         </div>
 
-        <ProjectCard entry={lead} index={0} layout="row" headingLevel="h3" />
+        <ProjectCard entry={lead} index={0} layout="row" headingLevel="h3" showMeta={false} />
         <div className="mt-20 grid grid-cols-1 gap-16 md:mt-28 md:grid-cols-2 md:gap-10">
           {rest.map((entry, i) => (
-            <ProjectCard key={entry.id} entry={entry} index={i + 1} layout="tile" headingLevel="h3" />
+            <ProjectCard key={entry.id} entry={entry} index={directory.indexOf(entry)} layout="tile" headingLevel="h3" showMeta={false} />
           ))}
         </div>
       </div>

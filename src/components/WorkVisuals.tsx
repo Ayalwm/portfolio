@@ -33,58 +33,41 @@ function TailorsVisual() {
 }
 
 function VerifyVisual() {
+  const steps = [
+    { n: "01", title: "The customer shares a receipt", note: "A Telebirr code, a CBE link, a reference number" },
+    { n: "02", title: "The app opens the bank's own receipt page", note: "No other verifier sees the receipt" },
+    { n: "03", title: "The shop sees whether it's real", note: "Before the goods leave the counter" },
+  ];
   return (
-    <div className="relative flex aspect-[4/5] flex-col justify-between overflow-hidden border border-line bg-paper p-5 sm:aspect-[16/10] md:p-7 lg:aspect-[4/5] xl:aspect-[5/4]">
-      <div className="flex items-start justify-between font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
-        <span>Finot Verify</span>
-        <span className="flex items-center gap-2">
+    <div className="relative flex flex-col justify-between gap-8 overflow-hidden border border-line bg-paper p-5 md:p-8">
+      <div className="flex items-start justify-between gap-4 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+        <span>How it&apos;s meant to work</span>
+        <span className="flex items-center gap-2 text-accent">
           <span className="pulse-dot relative h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
           In development
         </span>
       </div>
-
-      <div className="relative mx-auto w-[34%] min-w-[7rem] transition-transform duration-700 ease-out group-hover:-rotate-3 group-hover:scale-[1.03]">
+      <div className="flex items-start gap-5 md:gap-8">
         <Image
           src="/work/finot-mark.webp"
           alt="Finot Verify app icon"
           width={480}
           height={480}
-          sizes="(min-width: 768px) 16vw, 34vw"
-          className="rounded-[22%] shadow-[0_30px_60px_-25px_rgba(23,58,43,0.6)]"
+          sizes="96px"
+          className="w-16 shrink-0 rounded-[22%] shadow-[0_20px_40px_-20px_rgba(23,58,43,0.6)] transition-transform duration-700 ease-out group-hover:-rotate-3 md:w-24"
         />
+        <ol className="relative flex-1 border-l border-ink/20">
+          {steps.map((s) => (
+            <li key={s.n} className="relative pb-6 pl-6 last:pb-0">
+              <span className="absolute -left-[5px] top-2 h-2.5 w-2.5 rounded-full border border-ink bg-paper transition-colors duration-500 group-hover:bg-forest" aria-hidden />
+              <span className="font-mono text-[10px] text-accent">{s.n}</span>
+              <p className="font-serif text-2xl leading-tight md:text-3xl">{s.title}</p>
+              <p className="mt-1 text-sm text-muted">{s.note}</p>
+            </li>
+          ))}
+        </ol>
       </div>
-
-      <div>
-        <div className="mb-4 h-px w-full overflow-hidden bg-line" aria-hidden>
-          <div className="h-px w-1/3 bg-ink transition-[width] duration-1000 ease-out group-hover:w-2/3" />
-        </div>
-        <p className="font-serif text-[clamp(2.5rem,6vw,5rem)] italic leading-none">Still building.</p>
-      </div>
-    </div>
-  );
-}
-
-function FinotVisual() {
-  return (
-    <div className="relative flex aspect-[4/5] flex-col items-center justify-center overflow-hidden bg-navy sm:aspect-[16/10] lg:aspect-[4/5] xl:aspect-[5/4]">
-      <p className="absolute left-5 top-5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/50 md:left-7 md:top-7">
-        Bahir Dar, Ethiopia
-      </p>
-      <p className="absolute right-5 top-5 font-mono text-[10px] uppercase tracking-[0.18em] text-white/50 md:right-7 md:top-7">
-        Est. 2026
-      </p>
-      <Image
-        src="/work/finot-logo.webp"
-        alt="Finot Technologies logo"
-        width={640}
-        height={640}
-        sizes="(min-width: 768px) 30vw, 70vw"
-        className="w-[62%] max-w-sm transition-transform duration-700 ease-out group-hover:scale-[1.04]"
-      />
-      <div className="absolute inset-x-5 bottom-5 flex items-end justify-between md:inset-x-7 md:bottom-7">
-        <p className="font-serif text-2xl italic text-white/90 md:text-3xl">Three engineers.</p>
-        <p className="font-mono text-[10px] uppercase tracking-[0.18em] text-white/50">finot.tech</p>
-      </div>
+      <p className="border-t border-line pt-4 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">Concept, not a screenshot · screens come once it ships</p>
     </div>
   );
 }
@@ -107,24 +90,27 @@ function BrowserFrame({ src, alt, url, width, height, className = "" }: { src: s
 
 function StorewiseVisual() {
   return (
-    <div className="relative overflow-hidden border border-line bg-paper px-4 pb-20 pt-6 sm:px-8 sm:pb-28 md:pt-8">
-      <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">Storewise — web app · Mattermost — dev channel</p>
+    <div className="relative overflow-hidden border border-line bg-paper p-4 sm:p-8">
+      <p className="mb-5 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">Storewise — Simtrak Solutions</p>
       <BrowserFrame
         src="/work/storewise.webp"
         alt="Storewise website home page"
         url="storewise.in"
         width={1600}
         height={846}
-        className="w-[88%] transition-transform duration-700 ease-out group-hover:-translate-y-2"
+        className="transition-transform duration-700 ease-out group-hover:-translate-y-1"
       />
-      <BrowserFrame
-        src="/work/mattermost.webp"
-        alt="Error reports from the app posted automatically to the team's Mattermost channel"
-        url="mattermost · dev notifications"
-        width={1600}
-        height={926}
-        className="absolute bottom-6 right-4 w-[62%] transition-transform duration-700 ease-out group-hover:-translate-x-2 group-hover:-translate-y-3 sm:bottom-8 sm:right-8"
-      />
+      <div className="mt-6 grid grid-cols-[1fr_auto_1fr] items-center gap-3 font-mono text-[10px] uppercase tracking-[0.14em]">
+        <div className="space-y-1.5">
+          <p className="border border-ink/20 bg-ivory px-2.5 py-1.5">React / Next.js errors</p>
+          <p className="border border-ink/20 bg-ivory px-2.5 py-1.5">FastAPI errors</p>
+        </div>
+        <span className="text-accent" aria-hidden>
+          webhook →
+        </span>
+        <p className="border border-ink bg-ink px-2.5 py-1.5 text-ivory">Team&apos;s Mattermost channel</p>
+      </div>
+      <p className="mt-2 text-xs text-muted">The error reporting I built, as a diagram</p>
     </div>
   );
 }
@@ -136,13 +122,13 @@ function CafeteriaVisual() {
         <span>Cashier · Menu · Reports</span>
         <span>2024 — 2025</span>
       </div>
-      <div className="overflow-hidden border border-ink/10">
+      <div className="mx-auto max-w-xl overflow-hidden border border-ink/10 shadow-[0_24px_48px_-28px_rgba(0,0,0,0.4)]">
         <Image
           src="/work/oms.webp"
           alt="Screens from the cafeteria order system: order entry, menu and daily reports"
           width={848}
           height={627}
-          sizes="(min-width: 1024px) 50vw, 100vw"
+          sizes="(min-width: 640px) 576px, 100vw"
           className="w-full transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]"
         />
       </div>
@@ -151,7 +137,7 @@ function CafeteriaVisual() {
   );
 }
 
-export type VisualKind = "tailors" | "verify" | "finot" | "storewise" | "cafeteria";
+export type VisualKind = "tailors" | "verify" | "storewise" | "cafeteria";
 
 export default function WorkVisual({ visual }: { visual: VisualKind }) {
   switch (visual) {
@@ -159,8 +145,6 @@ export default function WorkVisual({ visual }: { visual: VisualKind }) {
       return <TailorsVisual />;
     case "verify":
       return <VerifyVisual />;
-    case "finot":
-      return <FinotVisual />;
     case "storewise":
       return <StorewiseVisual />;
     default:

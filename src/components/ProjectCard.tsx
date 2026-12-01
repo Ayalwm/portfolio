@@ -16,9 +16,11 @@ type Props = {
   layout?: "row" | "tile";
   flip?: boolean;
   headingLevel?: "h2" | "h3";
+  /** Show the stack/status table (the /work directory); off on the homepage. */
+  showMeta?: boolean;
 };
 
-export default function ProjectCard({ entry, index, layout = "row", flip = false, headingLevel = "h2" }: Props) {
+export default function ProjectCard({ entry, index, layout = "row", flip = false, headingLevel = "h2", showMeta = true }: Props) {
   const Heading = headingLevel;
   const num = String(index + 1).padStart(2, "0");
 
@@ -40,7 +42,8 @@ export default function ProjectCard({ entry, index, layout = "row", flip = false
           {entry.name}
         </Link>
       </Heading>
-      <p className={`mt-4 max-w-md leading-snug ${layout === "row" ? "text-lg" : "text-[15px] text-muted"}`}>{entry.description}</p>
+      <p className={`mt-4 max-w-md leading-snug ${layout === "row" ? "text-lg" : "text-base text-muted"}`}>{entry.description}</p>
+      {showMeta && (
       <dl className="mt-6 max-w-md border-b border-line text-sm">
         <div className="grid grid-cols-[5.5rem_1fr] gap-4 border-t border-line py-2.5">
           <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">Stack</dt>
@@ -54,6 +57,7 @@ export default function ProjectCard({ entry, index, layout = "row", flip = false
           </dd>
         </div>
       </dl>
+      )}
       <Link href={entry.href} className="group/cta mt-6 inline-flex items-center gap-2 text-sm font-medium">
         <span className="link-draw pb-0.5">{entry.cta}</span>
         <span className="sr-only">: {entry.name}</span>

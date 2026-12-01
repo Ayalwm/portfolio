@@ -12,7 +12,7 @@ import { absoluteUrl, breadcrumbs, pageMetadata, personRef } from "@/lib/seo";
 export const metadata = pageMetadata("work");
 
 // Projects without their own page are told in full here.
-const inDetail = projects.filter((p) => ["finot", "storewise", "cafeteria"].includes(p.id));
+const inDetail = projects.filter((p) => ["storewise", "cafeteria"].includes(p.id));
 
 export default function WorkPage() {
   return (
@@ -51,7 +51,7 @@ export default function WorkPage() {
             Things I&apos;ve built <em className="text-accent">for real use</em>.
           </>
         }
-        lede="A product in daily use, one still being built, the company behind both, a year with a remote team, and the university project where it all started."
+        lede="A product in daily use, one still being built, a year with a remote team, and the university project where it all started."
       >
         <nav aria-label="Projects on this page" className="fade-in mt-12 border-t border-line pt-5" style={{ ["--delay" as string]: "450ms" }}>
           <ol className="flex flex-wrap gap-x-8 gap-y-2 font-mono text-[11px] uppercase tracking-[0.16em] text-muted">
@@ -83,11 +83,11 @@ export default function WorkPage() {
             <div className="md:col-span-7">
               <SectionLabel index="02">In detail</SectionLabel>
               <h2 id="in-detail-title" className="mt-6 font-serif text-[clamp(2.5rem,5.5vw,5rem)] leading-[0.95] tracking-[-0.02em]">
-                The company, the team, <em>the first one</em>.
+                A remote team, and the first one.
               </h2>
             </div>
-            <p className="max-w-sm self-end text-[15px] leading-relaxed text-muted md:col-span-4 md:col-start-9">
-              Tailors and Finot Verify have their own pages. These three are told in full here.
+            <p className="max-w-sm self-end text-base leading-relaxed text-muted md:col-span-4 md:col-start-9">
+              Tailors and Finot Verify have their own pages. These two are told in full here.
             </p>
           </div>
         </div>
@@ -103,11 +103,11 @@ export default function WorkPage() {
           <div className="reveal md:col-span-7">
             <SectionLabel index="03">Experiments</SectionLabel>
             <h2 id="exp-teaser" className="mt-6 font-serif text-[clamp(2.25rem,5vw,4.5rem)] leading-[0.95] tracking-[-0.02em]">
-              Smaller builds live on <em className="text-accent">their own page</em>.
+              Smaller builds live on their own page.
             </h2>
           </div>
           <div className="reveal self-end md:col-span-4 md:col-start-9" style={{ ["--delay" as string]: "120ms" }}>
-            <p className="text-[15px] leading-relaxed text-muted">
+            <p className="text-base leading-relaxed text-muted">
               {experiments.length} prototypes, learning projects and practice, from a payment verification API to a
               problem-solving log, each with code or a live demo.
             </p>

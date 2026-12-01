@@ -8,7 +8,7 @@ export default function ContactCta() {
     <section aria-labelledby="cta-title" className="border-t border-line">
       <div className="mx-auto grid max-w-frame grid-cols-1 gap-8 px-5 py-24 md:grid-cols-12 md:gap-6 md:px-10 md:py-32">
         <h2 id="cta-title" className="reveal font-serif text-[clamp(2.75rem,7vw,6.5rem)] uppercase leading-[0.88] tracking-[-0.02em] md:col-span-8">
-          Have something <em className="normal-case">interesting</em> in mind<span className="text-accent">?</span>
+          Let&apos;s talk<span className="text-accent">.</span>
         </h2>
         <div className="reveal self-end md:col-span-4" style={{ ["--delay" as string]: "120ms" }}>
           <p className="text-lg leading-snug text-muted">

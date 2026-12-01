@@ -1,11 +1,10 @@
-type Props = { index: string; children: React.ReactNode; className?: string };
+type Props = { index?: string; children: React.ReactNode; className?: string };
 
-/** Small mono label used at the top of each section: "(02) About". */
-export default function SectionLabel({ index, children, className = "" }: Props) {
+/** Small mono label at the top of a section. (`index` is accepted for compatibility but no longer shown.) */
+export default function SectionLabel({ children, className = "" }: Props) {
   return (
     <p className={`flex items-center gap-3 font-mono text-[11px] uppercase tracking-[0.18em] text-muted ${className}`}>
-      <span className="text-accent">({index})</span>
-      <span className="h-px w-8 bg-line" aria-hidden />
+      <span className="h-px w-8 bg-accent" aria-hidden />
       <span>{children}</span>
     </p>
   );

@@ -44,7 +44,7 @@ export default function ExperimentsPage() {
         label="Experiments"
         title={
           <>
-            Smaller builds, <em>side quests</em> &amp; practice.
+            Smaller builds, side quests &amp; practice.
           </>
         }
         lede="Not products: this is where I try a stack, test an idea or practise until something sticks. Each one links to its code or a live demo."

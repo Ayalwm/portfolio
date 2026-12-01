@@ -4,7 +4,7 @@
 
 ## Profile
 
-- Role: Software engineer; co-founder & software developer at Finot Technologies (since August 2026)
+- Role: Software engineer; co-founder & software developer at Finot Technologies (since August 2026), a software company co-founded with two fellow engineers that builds websites, mobile apps and business software
 - Location: Bahir Dar, Ethiopia
 - Education: B.Sc. Software Engineering, Bahir Dar University (2021–2026), CGPA 3.92/4.00
 - Work stack: Flutter, NestJS, PostgreSQL, Docker; React, Next.js, FastAPI
@@ -24,7 +24,6 @@
 
 - Tailors: a bilingual (Amharic/English), offline-first shop app for tailoring businesses, released on Google Play by Finot Technologies (Flutter, NestJS, PostgreSQL).
 - Finot Verify: a shop app for checking Ethiopian bank and wallet payments against the bank's own receipt. In development; not launched.
-- Finot Technologies: a software company co-founded with two fellow engineers, building websites, mobile apps and business software.
 - Storewise (Simtrak Solutions): remote software development internship, Oct 2024 – Nov 2025; built error reporting to Mattermost across React/Next.js and FastAPI.
 - Cafeteria Order System: a MERN order system for the Bahir Dar University staff cafeteria; later bought by the library cafeteria and still in use.
 

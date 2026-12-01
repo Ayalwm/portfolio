@@ -110,7 +110,7 @@ export type StoryProject = {
   name: string;
   kicker: string;
   summary: string;
-  visual: "verify" | "finot" | "storewise" | "cafeteria";
+  visual: "verify" | "storewise" | "cafeteria";
   meta: { label: string; value: string }[];
   status: { label: string; tone: "live" | "progress" | "past" };
   story: { label: string; text: string }[];
@@ -147,37 +147,8 @@ export const projects: StoryProject[] = [
     ],
   },
   {
-    id: "finot",
-    index: "03",
-    name: "Finot Technologies",
-    kicker: "Company · co-founded 2026",
-    summary:
-      "A small software company I started with two fellow engineers. We build websites, mobile apps and business software around real needs, for clients and as our own products.",
-    visual: "finot",
-    meta: [
-      { label: "Role", value: "Co-founder & software developer" },
-      { label: "Based in", value: "Bahir Dar, Ethiopia" },
-    ],
-    status: { label: "Since August 2026", tone: "live" },
-    links: [{ label: "finot.tech", href: "https://finot.tech" }],
-    story: [
-      {
-        label: "How it started",
-        text: "The three of us first built software together at university: the cafeteria order system further down this page. Finot is where we kept working together.",
-      },
-      {
-        label: "What it changed",
-        text: "Running our own product means the work doesn't stop at code: a Play Store listing, a privacy policy, account deletion, support email, and deciding what the first version leaves out.",
-      },
-      {
-        label: "Now",
-        text: "Tailors is released, Finot Verify is in development, and we take on client work alongside them.",
-      },
-    ],
-  },
-  {
     id: "storewise",
-    index: "04",
+    index: "03",
     name: "Storewise",
     kicker: "Simtrak Solutions · remote internship",
     summary:
@@ -207,7 +178,7 @@ export const projects: StoryProject[] = [
   },
   {
     id: "cafeteria",
-    index: "05",
+    index: "04",
     name: "Cafeteria Order System",
     kicker: "University project · team of three",
     summary:
@@ -419,7 +390,7 @@ export const pages = {
     path: "/work",
     title: "Selected Work",
     description:
-      "Selected work by Ayalnesh Worku Belete: Tailors, Finot Verify, Finot Technologies, Storewise and the Cafeteria Order System.",
+      "Selected work by Ayalnesh Worku Belete: Tailors, Finot Verify, Storewise and the Cafeteria Order System.",
   },
   tailors: {
     path: "/work/tailors",
@@ -471,7 +442,7 @@ export type DirectoryEntry = {
   year: string;
   href: string;
   cta: string;
-  visual: "tailors" | "verify" | "finot" | "storewise" | "cafeteria";
+  visual: "tailors" | "verify" | "storewise" | "cafeteria";
 };
 
 // The /work directory and the homepage featured list read from here.
@@ -503,19 +474,6 @@ export const directory: DirectoryEntry[] = [
     visual: "verify",
   },
   {
-    id: "finot",
-    name: "Finot Technologies",
-    category: "Company",
-    description: "The software company I co-founded with two fellow engineers: websites, mobile apps and business software.",
-    tech: ["Flutter", "NestJS", "PostgreSQL", "Docker"],
-    status: "Since August 2026",
-    tone: "live",
-    year: "2026—",
-    href: "/work#finot",
-    cta: "Read the story",
-    visual: "finot",
-  },
-  {
     id: "storewise",
     name: "Storewise",
     category: "Internship · web platform",
@@ -543,7 +501,7 @@ export const directory: DirectoryEntry[] = [
   },
 ];
 
-export const featuredIds = ["tailors", "finot-verify", "finot"];
+export const featuredIds = ["tailors", "finot-verify", "cafeteria"];
 
 /* Extra depth for the Tailors case study page */
 export const tailorsDeep = {
@@ -619,4 +577,36 @@ export const verify = {
       "Larger, more readable text layouts",
     ],
   },
+};
+
+/* Finot Technologies: told on the About page as my company, not as a project */
+export const finot = {
+  name: "Finot Technologies",
+  role: "Co-founder & software developer",
+  since: "Since August 2026",
+  place: "Bahir Dar, Ethiopia",
+  url: "https://finot.tech",
+  summary:
+    "A small software company I started with two fellow engineers. We build websites, mobile apps and business software around real needs, for clients and as our own products.",
+  story: [
+    {
+      label: "How it started",
+      text: "The three of us first built software together at university: the cafeteria order system. Finot is where we kept working together.",
+    },
+    {
+      label: "What it changed",
+      text: "Running our own product means the work doesn't stop at code: a Play Store listing, a privacy policy, account deletion, support email, and deciding what the first version leaves out.",
+    },
+    {
+      label: "Now",
+      text: "Tailors is released, Finot Verify is in development, and we take on client work alongside them.",
+    },
+  ],
+};
+
+export const portrait = {
+  src: "/work/ayal-portrait.webp",
+  width: 883,
+  height: 1041,
+  alt: "Portrait of Ayalnesh Worku Belete",
 };

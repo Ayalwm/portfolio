@@ -82,7 +82,7 @@ export default function FinotVerifyPage() {
           </div>
         </div>
 
-        <p role="note" className="fade-in mt-14 flex items-start gap-3 border-y border-accent/40 py-4 text-[15px]" style={{ ["--delay" as string]: "500ms" }}>
+        <p role="note" className="fade-in mt-14 flex items-start gap-3 border-y border-accent/40 py-4 text-base" style={{ ["--delay" as string]: "500ms" }}>
           <span className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-accent" aria-hidden />
           {verify.status}
         </p>
@@ -110,14 +110,14 @@ export default function FinotVerifyPage() {
           <div className="reveal md:col-span-4">
             <SectionLabel index="02">Right now</SectionLabel>
             <h2 id="verify-now" className="mt-6 font-serif text-[clamp(2.25rem,4vw,3.5rem)] leading-[0.95] tracking-[-0.015em]">
-              Still <em className="text-accent">building</em>.
+              Still building.
             </h2>
           </div>
           <div className="reveal md:col-span-7 md:col-start-6" style={{ ["--delay" as string]: "100ms" }}>
             <p className="text-lg leading-relaxed">{verify.current.intro}</p>
             <ul className="mt-6 border-b border-line">
               {verify.current.items.map((item, i) => (
-                <li key={item} className="grid grid-cols-[2.5rem_1fr] border-t border-line py-4 text-[15px]">
+                <li key={item} className="grid grid-cols-[2.5rem_1fr] border-t border-line py-4 text-base">
                   <span className="font-mono text-[11px] text-accent">{String(i + 1).padStart(2, "0")}</span>
                   {item}
                 </li>

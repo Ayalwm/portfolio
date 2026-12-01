@@ -3,12 +3,12 @@ import SectionLabel from "./SectionLabel";
 
 export default function Experience() {
   return (
-    <section aria-labelledby="experience-title" className="mx-auto max-w-frame px-5 pb-24 md:px-10 md:pb-36">
+    <section aria-labelledby="experience-title" className="mx-auto max-w-frame px-5 py-24 md:px-10 md:py-36">
       <div className="reveal grid grid-cols-1 gap-6 md:grid-cols-12">
         <div className="md:col-span-4">
           <SectionLabel index="02">Experience</SectionLabel>
           <h2 id="experience-title" className="mt-6 font-serif text-[clamp(2.5rem,5vw,4.5rem)] leading-[0.95] tracking-[-0.02em]">
-            Where I&apos;ve <em>worked</em>.
+            Where I&apos;ve worked.
           </h2>
         </div>
       </div>
@@ -23,10 +23,10 @@ export default function Experience() {
             <p className="font-mono text-[11px] uppercase tracking-[0.16em] text-muted md:col-span-3 md:pt-2">{role.period}</p>
             <div className="md:col-span-4">
               <h3 className="font-serif text-3xl leading-tight md:text-4xl">{role.company}</h3>
-              <p className="mt-1 text-[15px]">{role.title}</p>
+              <p className="mt-1 text-base">{role.title}</p>
               <p className="mt-1 font-mono text-[11px] uppercase tracking-[0.14em] text-muted">{role.place}</p>
             </div>
-            <ul className="mt-2 space-y-2.5 text-[15px] leading-relaxed text-muted md:col-span-5 md:mt-1">
+            <ul className="mt-2 space-y-2.5 text-base leading-relaxed text-muted md:col-span-5 md:mt-1">
               {role.points.map((p) => (
                 <li key={p} className="grid grid-cols-[1rem_1fr]">
                   <span className="text-accent" aria-hidden>

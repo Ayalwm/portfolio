@@ -9,28 +9,6 @@ const lines = [
   { text: "Always exploring", className: "md:pl-[4%]" },
 ];
 
-function WorkBadge() {
-  return (
-    <Link
-      href="/work"
-      aria-label="See selected work"
-      className="group relative grid h-28 w-28 shrink-0 place-items-center rounded-full md:h-36 md:w-36"
-    >
-      <svg viewBox="0 0 100 100" className="spin-slow absolute inset-0 h-full w-full" aria-hidden>
-        <defs>
-          <path id="badge-circle" d="M50,50 m-38,0 a38,38 0 1,1 76,0 a38,38 0 1,1 -76,0" />
-        </defs>
-        <text className="fill-ink font-mono text-[7.6px] uppercase tracking-[0.32em]">
-          <textPath href="#badge-circle">Selected work · 2024 — 2026 · </textPath>
-        </text>
-      </svg>
-      <span className="grid h-12 w-12 place-items-center rounded-full bg-ink text-ivory transition-transform duration-500 ease-out group-hover:scale-110 md:h-14 md:w-14">
-        <ArrowUpRight size={18} strokeWidth={1.5} className="transition-transform duration-500 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
-      </span>
-    </Link>
-  );
-}
-
 export default function Hero() {
   return (
     <section aria-labelledby="hero-title" className="relative overflow-hidden">
@@ -56,7 +34,7 @@ export default function Hero() {
           >
             {site.name}
           </span>
-          <span className="block font-serif text-[clamp(3.1rem,11.5vw,11.5rem)] uppercase leading-[0.86] tracking-[-0.02em] md:whitespace-nowrap md:text-[clamp(3.1rem,10.4vw,11.5rem)]">
+          <span className="block whitespace-nowrap font-serif text-[9.4vw] uppercase leading-[0.88] tracking-[-0.02em] md:text-[clamp(3.1rem,10.4vw,11.5rem)] md:leading-[0.86]">
           {lines.map((line, i) => (
             <span key={line.text} className={`line-mask ${line.className}`}>
               <span style={{ ["--delay" as string]: `${150 + i * 120}ms` }}>
@@ -68,18 +46,9 @@ export default function Hero() {
           </span>
         </h1>
 
-        <div className="mt-auto grid grid-cols-1 gap-10 pt-14 md:grid-cols-12 md:items-end md:gap-6">
-          <p
-            className="fade-in font-mono text-[11px] uppercase leading-relaxed tracking-[0.16em] text-muted md:col-span-4"
-            style={{ ["--delay" as string]: "700ms" }}
-          >
-            Hi, I&apos;m Ayal —<br />
-            Full-stack &amp; Flutter developer<br />
-            in Bahir Dar, Ethiopia.
-          </p>
-
-          <div className="fade-in md:col-span-5 md:col-start-5" style={{ ["--delay" as string]: "850ms" }}>
-            <p className="max-w-md text-lg leading-snug md:text-xl">
+        <div className="mt-auto grid grid-cols-1 gap-12 pt-14 md:grid-cols-12 md:items-end md:gap-6">
+          <div className="fade-in md:col-span-6" style={{ ["--delay" as string]: "700ms" }}>
+            <p className="max-w-lg text-lg leading-snug md:text-xl">
               I&apos;m interested in the space between an interesting idea and something that actually works. I
               design and build software, explore new possibilities, and turn practical problems into products.
             </p>
@@ -96,8 +65,24 @@ export default function Hero() {
             </div>
           </div>
 
-          <div className="fade-in hidden justify-end md:col-span-3 md:col-start-10 md:flex" style={{ ["--delay" as string]: "1000ms" }}>
-            <WorkBadge />
+          <div className="fade-in md:col-span-4 md:col-start-9" style={{ ["--delay" as string]: "850ms" }}>
+            <dl className="border-t border-ink text-sm">
+            {[
+              ["Now", "Co-founder, Finot Technologies"],
+              ["Building", "Tailors · Finot Verify"],
+              ["Based in", "Bahir Dar, Ethiopia"],
+              ["Work", "Full-stack web & Flutter"],
+            ].map(([k, v]) => (
+              <div key={k} className="grid grid-cols-[6rem_1fr] gap-4 border-b border-line py-2.5">
+                <dt className="font-mono text-[10px] uppercase tracking-[0.18em] text-muted">{k}</dt>
+                <dd>{v}</dd>
+              </div>
+            ))}
+            </dl>
+            <p className="flex items-center gap-2 pt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-muted">
+              <span className="pulse-dot relative h-1.5 w-1.5 rounded-full bg-accent" aria-hidden />
+              {site.availability}
+            </p>
           </div>
         </div>
       </div>

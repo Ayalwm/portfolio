@@ -2,6 +2,7 @@ import About from "@/components/About";
 import ContactCta from "@/components/ContactCta";
 import Curious from "@/components/Curious";
 import Experience from "@/components/Experience";
+import FinotSection from "@/components/FinotSection";
 import JsonLd from "@/components/JsonLd";
 import RelatedLinks from "@/components/RelatedLinks";
 import Skills from "@/components/Skills";
@@ -29,6 +30,7 @@ export default function AboutPage() {
         ]}
       />
       <About />
+      <FinotSection />
       <Experience />
       <Skills />
       <Curious />
